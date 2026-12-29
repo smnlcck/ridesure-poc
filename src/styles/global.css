@@ -12,11 +12,12 @@
   --table-line: #c9ddd1;
 
   --gutter: clamp(16px, 3vw, 24px);
+  --strip: 0px; /* height of the strip at the top, set in ConceptNotice.astro */
   --section-y: clamp(48px, 5vw, 72px);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--strip); }
 body {
   margin: 0;
   background: var(--white);

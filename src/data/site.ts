@@ -34,11 +34,15 @@ export const links = {
   privacy: `${home}#top`,
 };
 
+// The drop-down menu in the header.
 export const mainNav = [
-  { label: 'Taxi Insurance', href: links.taxi },
-  { label: 'Delivery Driver Insurance', href: links.delivery },
+  { label: 'Taxi insurance', href: links.taxi },
+  { label: 'Delivery driver insurance', href: links.delivery },
   { label: 'Claims', href: links.claims },
-  { label: 'About Us', href: links.about },
+  { label: 'About us', href: links.about },
+  { label: 'Glossary of terms', href: links.glossary },
+  { label: 'Contact', href: links.contact },
+  { label: 'My account', href: links.account },
 ];
 
 export const footerNav = [

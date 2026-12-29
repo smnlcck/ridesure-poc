@@ -35,4 +35,4 @@ Every push to `main` updates the GitHub Pages site, using `.github/workflows/pag
 - **Placeholders:** the three testimonials (`src/sections/Testimonials.astro`) and the three articles are sample content.
 - **Cover to confirm with Ridesure:** the "Ask us" boxes in `src/sections/ComparePlans.astro`.
 - **Legal wording:** Ridesure needs to approve the insurer statement in the footer.
-- **Before launch:** remove the `noindex` line and the concept notice in `src/layouts/Base.astro`.
+- **Before launch:** remove the `noindex` line, and change or remove the scrolling concept strip, in `src/layouts/Base.astro`.

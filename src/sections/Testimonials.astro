@@ -137,9 +137,9 @@ const testimonials = [
     .testimonials { height: calc(var(--count) * 100svh + 40svh); }
     .frame {
       position: sticky;
-      top: var(--edge);
+      top: calc(var(--strip) + var(--edge));
       display: block;
-      height: calc(100svh - 2 * var(--edge));
+      height: calc(100svh - var(--strip) - 2 * var(--edge));
       overflow: hidden;
       border-radius: var(--radius);
     }
