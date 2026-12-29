@@ -1,0 +1,237 @@
+---
+// Full-screen testimonials. As you scroll, each photo wipes up to show the next
+// one, and the quote cards rise over them.
+// To add or remove a testimonial, add or remove a block in the list below.
+import { Image } from 'astro:assets';
+import driver from '../assets/driver.jpg';
+import taxi from '../assets/taxi.jpg';
+import delivery from '../assets/delivery.jpg';
+import driverFace from '../assets/face-driver.jpg';
+import taxiFace from '../assets/face-taxi.jpg';
+import deliveryFace from '../assets/face-delivery.jpg';
+
+// Placeholder copy and photos: replace with real reviews, used with permission,
+// and remove "sample: true" from each one you replace.
+// "focus" is the part of the photo to keep in view: [desktop, phone].
+const testimonials = [
+  {
+    sample: true,
+    quote: 'Add a short customer review here. One or two sentences about getting a quote works well.',
+    name: 'Customer name',
+    detail: 'Taxi driver',
+    photo: driver,
+    face: driverFace,
+    focus: ['50% 30%', '88% 50%'],
+  },
+  {
+    sample: true,
+    quote: 'Add a second review here. It could be about renewing a policy or speaking to the team.',
+    name: 'Customer name',
+    detail: 'Taxi owner',
+    photo: taxi,
+    face: taxiFace,
+    focus: ['18% 50%', '60% 50%'],
+  },
+  {
+    sample: true,
+    quote: 'Add a third review here. It could be about how a claim was handled.',
+    name: 'Customer name',
+    detail: 'Delivery rider',
+    photo: delivery,
+    face: deliveryFace,
+    focus: ['50% 45%', '82% 50%'],
+  },
+];
+---
+
+<section id="testimonials" class="testimonials" style={`--count: ${testimonials.length}`}>
+  <h2 class="sr-only">What our customers say</h2>
+  <div class="frame">
+    {
+      testimonials.map((item) => (
+        <figure class="item">
+          <div class="photo">
+            <Image
+              src={item.photo}
+              alt=""
+              widths={[800, 1200, item.photo.width]}
+              sizes="(max-width: 759px) 180vw, 100vw"
+              style={`--focus: ${item.focus[0]}; --focus-phone: ${item.focus[1]}`}
+            />
+          </div>
+          <div class="card">
+            <div class="top">
+              <Image class="face" src={item.face} alt="" width={96} height={96} />
+              {item.sample && <span class="sample">Sample review</span>}
+            </div>
+            <blockquote>
+              <svg width="24" height="18" viewBox="0 0 24 18" aria-hidden="true">
+                <path d="M0 18V9.5C0 4 3 .8 9 0v3.6C6.3 4.2 5 5.6 5 8h4v10Zm14 0V9.5C14 4 17 .8 23 0v3.6C20.3 4.2 19 5.6 19 8h4v10Z" />
+              </svg>
+              {item.quote}
+            </blockquote>
+            <figcaption>
+              <strong>{item.name}</strong>
+              <span>{item.detail}</span>
+            </figcaption>
+          </div>
+        </figure>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  /* Without the scroll effect (reduced motion, or no JavaScript),
+     the testimonials are simply stacked one after another. */
+  .testimonials { --edge: 16px; --gap: 16px; --radius: 32px; padding: var(--edge); }
+  .frame { display: grid; gap: var(--gap); }
+  .item { position: relative; display: grid; place-items: center; min-height: min(100svh, 800px); }
+  .photo { position: absolute; inset: 0; overflow: hidden; border-radius: var(--radius); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus); }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: min(450px, 100% - 32px);
+    min-height: min(450px, 100% - 32px);
+    border-radius: var(--radius);
+    background: var(--white);
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .face { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+  .sample { padding: 4px 12px; border-radius: 999px; background: var(--lime); font-size: 14px; font-weight: 500; }
+  blockquote {
+    margin-block: auto;
+    padding: 24px;
+    font-size: clamp(21px, 1.7vw, 24px);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    text-wrap: pretty;
+  }
+  svg { display: block; margin-bottom: 14px; fill: var(--green); }
+  figcaption { display: flex; flex-direction: column; gap: 2px; padding: 0 24px 24px; }
+  strong { font-size: clamp(20px, 1.7vw, 24px); font-weight: 500; line-height: 1.25; letter-spacing: -0.03em; }
+  figcaption span { color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 759px) {
+    .testimonials { --edge: 12px; --gap: 12px; --radius: 24px; }
+    .card { min-height: min(400px, 100% - 32px); }
+  }
+
+  @media (max-width: 759px), (orientation: portrait) {
+    .photo img { object-position: var(--focus-phone); }
+  }
+
+  /* The scroll effect. The script below sets --cut-top, --cut-bottom,
+     --photo-y and --card-y as the page scrolls. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .testimonials { height: calc(var(--count) * 100svh + 40svh); }
+    .frame {
+      position: sticky;
+      top: var(--edge);
+      display: block;
+      height: calc(100svh - 2 * var(--edge));
+      overflow: hidden;
+      border-radius: var(--radius);
+    }
+    .item { position: absolute; inset: 0; min-height: 0; }
+    .item:not(:first-child) { --cut-top: 100%; --card-y: 200%; }
+    .photo {
+      border-radius: 0;
+      clip-path: inset(var(--cut-top, 0) 0 var(--cut-bottom, 0) 0 round var(--radius));
+    }
+    .photo img { transform: translateY(var(--photo-y, 0)); }
+    .card { z-index: 1; transform: translateY(var(--card-y, 0)); will-change: transform; }
+  }
+</style>
+
+<script>
+  const section = document.querySelector<HTMLElement>('.testimonials');
+  const motion = window.matchMedia('(scripting: enabled) and (prefers-reduced-motion: no-preference)');
+
+  if (section) {
+    const frame = section.querySelector<HTMLElement>('.frame')!;
+    const items = [...section.querySelectorAll<HTMLElement>('.item')].map((el) => ({
+      el,
+      card: el.querySelector<HTMLElement>('.card')!,
+    }));
+    const last = items.length - 1;
+
+    const HOLD = 0.25; // share of each step where the photo stays still before and after a wipe
+    const DRIFT = 28; // how far a card keeps moving, in pixels, while its photo is still
+    const FOLLOW = 0.16; // how quickly the motion catches up with the scroll (1 = instantly)
+
+    const clamp = (n: number, min = 0, max = 1) => Math.min(max, Math.max(min, n));
+    const ease = (n: number) => n * n * (3 - 2 * n);
+    // 0 = the next photo is still below the frame, 1 = it has fully arrived.
+    const wipe = (step: number, position: number) => ease(clamp((position - step - HOLD) / (1 - 2 * HOLD)));
+
+    let shown: number | null = null;
+    let request = 0;
+
+    // "position" runs from 0 (first testimonial) to "last" (final testimonial).
+    // It is below 0 while the section scrolls in, and above "last" while it scrolls out.
+    function target() {
+      const box = section!.getBoundingClientRect();
+      const distance = box.height - window.innerHeight;
+      return (-box.top / distance) * (last + 0.4) - 0.2;
+    }
+
+    function draw(position: number) {
+      const height = frame.clientHeight;
+      const gap = parseFloat(getComputedStyle(section!).getPropertyValue('--gap'));
+      items.forEach(({ el, card }, i) => {
+        const arrived = i === 0 ? 1 : wipe(i - 1, position);
+        const left = i === last ? 0 : wipe(i, position);
+        const travel = (height + card.offsetHeight) / 2;
+        const drift = clamp(position - i, -1, 1) * -DRIFT;
+        // The first card also rises into place as the section arrives.
+        const entrance = i === 0 ? ease(clamp((-position - 0.2) / 1.2)) * height * 0.6 : 0;
+        const cardY = (1 - arrived) * travel * 1.3 - left * travel * 1.1 + drift + entrance;
+
+        el.style.setProperty('--cut-top', `${(1 - arrived) * (height + gap)}px`);
+        el.style.setProperty('--cut-bottom', `${left * (height + gap)}px`);
+        el.style.setProperty('--photo-y', `${(1 - arrived) * height * 0.4}px`);
+        el.style.setProperty('--card-y', `${cardY}px`);
+      });
+    }
+
+    function tick() {
+      request = 0;
+      const goal = target();
+      const from = shown ?? goal;
+      shown = Math.abs(goal - from) < 0.0005 ? goal : from + (goal - from) * FOLLOW;
+      draw(shown);
+      if (shown !== goal) request = requestAnimationFrame(tick);
+    }
+    function update() {
+      if (motion.matches && !request) request = requestAnimationFrame(tick);
+    }
+
+    // Only follow the scroll while the section is close to the screen.
+    new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          window.addEventListener('scroll', update, { passive: true });
+          window.addEventListener('resize', update);
+          update();
+        } else {
+          window.removeEventListener('scroll', update);
+          window.removeEventListener('resize', update);
+          shown = null;
+        }
+      },
+      { rootMargin: '50% 0px' },
+    ).observe(section);
+    motion.addEventListener('change', update);
+  }
+</script>

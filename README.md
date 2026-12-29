@@ -32,7 +32,7 @@ Every push to `main` updates the GitHub Pages site, using `.github/workflows/pag
 ## Still to do
 
 - **Pages:** only the homepage exists. Links to other pages point to homepage sections until those pages are built (`links` in `src/data/site.ts`).
-- **Placeholders:** the customer review and the three articles are sample content.
+- **Placeholders:** the three testimonials (`src/sections/Testimonials.astro`) and the three articles are sample content.
 - **Cover to confirm with Ridesure:** the "Ask us" boxes in `src/sections/ComparePlans.astro`.
 - **Legal wording:** Ridesure needs to approve the insurer statement in the footer.
 - **Before launch:** remove the `noindex` line and the concept notice in `src/layouts/Base.astro`.
