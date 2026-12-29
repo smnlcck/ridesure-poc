@@ -1,0 +1,60 @@
+---
+import { links } from '../data/site';
+
+const cards = [
+  { title: 'Taxi Insurance quote', text: 'Taxi and private hire insurance for licensed drivers', href: links.taxiQuote },
+  { title: 'Delivery Driver Insurance quote', text: 'For drivers and riders who deliver food', href: links.deliveryQuote },
+];
+---
+
+<section id="quote" class="wrap cards" aria-label="Get a quote">
+  {
+    cards.map((card) => (
+      <a class="card" href={card.href}>
+        <span class="title">{card.title}</span>
+        <span class="text">{card.text}</span>
+        <span class="action">
+          Get quote
+          <span class="arrow">
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M5 15 15 5 M7 5h8v8" />
+            </svg>
+          </span>
+        </span>
+      </a>
+    ))
+  }
+</section>
+
+<style>
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+    gap: clamp(16px, 2.8vw, 40px);
+    padding-block: clamp(16px, 2.8vw, 40px) 40px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 180px;
+    padding: 22px 20px;
+    border-radius: 24px;
+    background: var(--green);
+    color: var(--white);
+    text-decoration: none;
+  }
+  .title { font-size: clamp(25px, 2.4vw, 30px); font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; }
+  .text { font-weight: 500; line-height: 1.4; }
+  .action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 4px;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .arrow { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--lime); }
+  .arrow path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+</style>

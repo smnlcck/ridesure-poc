@@ -1,0 +1,81 @@
+---
+import { site } from '../data/site';
+
+const questions = [
+  {
+    q: 'What types of insurance do you offer?',
+    a: 'Insurance for taxi drivers and for food delivery drivers. Taxi cover is comprehensive. Delivery cover is comprehensive for cars, and third party only for scooters, mopeds and motorbikes up to 125cc.',
+  },
+  {
+    q: 'How do I make a claim?',
+    a: `Call our claims line on ${site.claimsPhone} as soon as you can after an accident, theft or damage.`,
+  },
+  {
+    q: 'Who can get a taxi insurance quote?',
+    a: 'Drivers aged 21 to 64 with a PSV licence and a full driving licence held for at least two years. The taxi can have up to 9 seats.',
+  },
+  {
+    q: 'Can one policy cover delivery work and personal trips?',
+    a: 'Yes. Our delivery policy covers social, domestic and pleasure use as well as hire and reward, and you can use it with any takeaway or delivery company.',
+  },
+  {
+    q: 'How do I get my quote?',
+    a: 'Send us your details online. Our staff look at them, prepare your quote and send it to you.',
+  },
+];
+---
+
+<section id="faq" class="faq">
+  <div class="intro">
+    <h2 class="heading">Frequently Asked Questions</h2>
+    <p class="lead">Straight answers about cover, claims and quotes.</p>
+  </div>
+  <div class="list">
+    {
+      questions.map((item, i) => (
+        <details name="faq" open={i === 0}>
+          <summary>
+            <span class="number">{String(i + 1).padStart(2, '0')}.</span>
+            <span class="question">{item.q}</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" />
+              <path d="M8 12h8" />
+              <path class="plus" d="M12 8v8" />
+            </svg>
+          </summary>
+          <p>{item.a}</p>
+        </details>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .faq {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    max-width: 868px;
+    margin-inline: auto;
+    padding: var(--section-y) var(--gutter) clamp(56px, 7vw, 100px);
+  }
+  .intro { display: flex; flex-direction: column; gap: 14px; text-align: center; }
+  .list { display: flex; flex-direction: column; gap: 20px; }
+  details { border: 1px solid var(--border); border-radius: 12px; }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-height: 76px;
+    padding: 16px clamp(16px, 2vw, 26px);
+    border-radius: 12px;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .number { color: var(--muted); font-size: 17px; font-variant-numeric: tabular-nums; }
+  .question { flex: 1; font-size: 18px; font-weight: 500; line-height: 1.35; }
+  svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+  details[open] .plus { display: none; }
+  details p { padding: 0 clamp(16px, 7vw, 70px) 24px clamp(16px, 5vw, 68px); color: var(--muted); line-height: 1.6; }
+</style>

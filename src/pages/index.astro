@@ -1,0 +1,30 @@
+---
+// The homepage. Each section is its own file in src/sections.
+// To hide a section, remove its line here. To reorder, move the line.
+import Base from '../layouts/Base.astro';
+import Header from '../sections/Header.astro';
+import Hero from '../sections/Hero.astro';
+import QuoteCards from '../sections/QuoteCards.astro';
+import Support from '../sections/Support.astro';
+import ComparePlans from '../sections/ComparePlans.astro';
+import WhyRidesure from '../sections/WhyRidesure.astro';
+import Review from '../sections/Review.astro';
+import News from '../sections/News.astro';
+import Faq from '../sections/Faq.astro';
+import Footer from '../sections/Footer.astro';
+---
+
+<Base title="Ridesure | Taxi and delivery driver insurance">
+  <Header />
+  <main>
+    <Hero />
+    <QuoteCards />
+    <Support />
+    <ComparePlans />
+    <WhyRidesure />
+    <Review />
+    <News />
+    <Faq />
+  </main>
+  <Footer />
+</Base>

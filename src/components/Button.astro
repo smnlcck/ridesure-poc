@@ -1,0 +1,22 @@
+---
+interface Props {
+  href: string;
+}
+const { href } = Astro.props;
+---
+
+<a class="button" href={href}><slot /></a>
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 56px;
+    padding: 0 28px;
+    border-radius: 999px;
+    background: var(--green);
+    color: var(--white);
+    font-weight: 500;
+    text-decoration: none;
+  }
+</style>

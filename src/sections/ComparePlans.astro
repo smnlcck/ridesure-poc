@@ -1,0 +1,94 @@
+---
+const plans = [
+  { name: 'Taxi', cover: 'Comprehensive', highlight: true },
+  { name: 'Delivery car', cover: 'Comprehensive', highlight: true },
+  { name: 'Delivery scooter or motorbike', cover: 'Third party only, to 125cc', highlight: false },
+];
+
+// One value per plan, in the order above.
+// "Ask us" marks cover that Ridesure still has to confirm.
+const YES = 'Included';
+const NO = 'Not included';
+const ASK = 'Ask us';
+const rows = [
+  { label: 'Damage to other vehicles or property (up to €5m)', values: [YES, YES, YES] },
+  { label: 'Your legal liability for injuring other people (unlimited)', values: [YES, YES, YES] },
+  { label: 'Public liability cover (up to €5m)', values: [YES, ASK, ASK] },
+  { label: 'Loss, damage or theft of your vehicle', values: [YES, ASK, NO] },
+  { label: 'Windscreen cover (excess applies)', values: [YES, YES, NO] },
+  { label: 'Audio, communication and sat-nav equipment (excess applies)', values: [YES, ASK, NO] },
+];
+---
+
+<section id="compare" class="wrap section compare">
+  <div class="intro">
+    <h2 class="heading">Compare plans</h2>
+    <p class="lead">Flexible insurance cover, built for the way you work.</p>
+  </div>
+  <div class="table" role="table" aria-label="Compare plans">
+    <div class="row head" role="row">
+      <span class="label" role="columnheader"><span class="sr-only">Cover</span></span>
+      {
+        plans.map((plan) => (
+          <span class:list={['cell', { highlight: plan.highlight }]} role="columnheader">
+            <strong>{plan.name}</strong>
+            <small>{plan.cover}</small>
+          </span>
+        ))
+      }
+    </div>
+    {
+      rows.map((row) => (
+        <div class="row" role="row">
+          <span class="label" role="rowheader">{row.label}</span>
+          {row.values.map((value, i) => (
+            <span class:list={['cell', { highlight: plans[i].highlight }]} role="cell">{value}</span>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .compare { display: flex; flex-direction: column; gap: 36px; }
+  .intro { display: flex; flex-direction: column; gap: 14px; }
+  .table { overflow: hidden; border: 1px solid var(--table-line); border-radius: 24px; }
+  .row { display: grid; grid-template-columns: 37fr repeat(3, 21fr); }
+  .row + .row { border-top: 1px solid var(--table-line); }
+  .label { display: flex; align-items: center; padding: 12px 20px; line-height: 1.35; }
+  .cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 64px;
+    padding: 12px 8px;
+    border-left: 1px solid var(--table-line);
+    font-weight: 500;
+    text-align: center;
+  }
+  .row:nth-child(even) { background: #f5f9f6; }
+  .cell.highlight { background: #e8f5ec; }
+  .row:nth-child(even) .highlight { background: #ddefe4; }
+
+  .head { background: #eef2f0; }
+  .head .cell { justify-content: flex-start; gap: 4px; padding: 20px 12px; }
+  .head .cell.highlight { background: #cfe6d8; }
+  .head strong { font-size: clamp(14px, 1.4vw, 18px); font-weight: 600; line-height: 1.25; }
+  .head small { color: var(--muted); font-size: clamp(12px, 1.1vw, 14px); font-weight: 400; line-height: 1.35; }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  /* On phones the row label sits above its three values. */
+  @media (max-width: 759px) {
+    .row { grid-template-columns: repeat(3, 1fr); }
+    .label { grid-column: 1 / -1; padding: 14px 14px 10px; border-bottom: 1px solid var(--table-line); background: var(--white); font-size: 15px; font-weight: 500; }
+    .head .label { height: 0; padding: 0; border: 0; }
+    .cell { font-size: 14px; }
+    .cell:nth-child(2) { border-left: 0; }
+    .head .cell { padding: 14px 6px; }
+    .row:nth-child(n) .highlight { background: #ddefe4; }
+    .row.head .cell.highlight { background: #cfe6d8; }
+  }
+</style>

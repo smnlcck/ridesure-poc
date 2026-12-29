@@ -1,0 +1,46 @@
+---
+import { footerNav, links, site } from '../data/site';
+---
+
+<footer id="footer">
+  <div class="wrap inner">
+    <div class="columns">
+      <div class="about">
+        <a class="wordmark logo" href={links.home}>Ridesure</a>
+        <p>{site.description}</p>
+      </div>
+      {
+        footerNav.map((group) => (
+          <nav aria-label={group.title}>
+            <p class="title">{group.title}</p>
+            {group.items.map((item) => <a href={item.href}>{item.label}</a>)}
+          </nav>
+        ))
+      }
+      <div class="contact">
+        <p class="title">Contact</p>
+        <a href={site.phoneHref}>{site.phone}</a>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <p class="address">{site.address}</p>
+      </div>
+    </div>
+    <div class="wordmark giant" aria-hidden="true">Ridesure</div>
+    <p class="legal">© {new Date().getFullYear()} Ridesure. {site.legal}</p>
+  </div>
+</footer>
+
+<style>
+  footer { border-radius: 24px 24px 0 0; background: var(--green); color: var(--white); }
+  .inner { display: flex; flex-direction: column; gap: 32px; padding-block: 48px 40px; }
+  .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 32px 24px; }
+  .about { grid-column: span 2; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .about p { max-width: 19em; line-height: 1.6; }
+  .logo { color: var(--white); font-size: 34px; }
+  nav, .contact { display: flex; flex-direction: column; }
+  nav a, .contact a { padding: 10px 0; color: var(--white); line-height: 24px; text-decoration: none; }
+  .title { color: #cde3d6; line-height: 44px; }
+  .address { margin-top: 8px; }
+  .giant { font-size: min(18.5vw, 266px); line-height: 1.02; text-align: center; white-space: nowrap; }
+  .legal { max-width: 72em; margin-inline: auto; font-size: 14px; line-height: 1.6; text-align: center; }
+  :focus-visible { outline-color: var(--lime); box-shadow: none; }
+</style>

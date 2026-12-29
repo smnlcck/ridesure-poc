@@ -1,0 +1,107 @@
+---
+import { links, mainNav, site } from '../data/site';
+---
+
+<header class="header">
+  <div class="bar">
+    <a class="wordmark logo" href={links.home} aria-label="Ridesure home">Ridesure</a>
+    <nav class="wide" aria-label="Main">
+      {mainNav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+    <div class="wide actions">
+      <a href={links.account}>My Account</a>
+      <a class="call" href={site.phoneHref}>Contact us on {site.phone}</a>
+    </div>
+    <button class="toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <path class="open-icon" d="M3 5H21 M3 12H21 M3 19H21"></path>
+        <path class="close-icon" d="M5 5 19 19 M19 5 5 19"></path>
+      </svg>
+    </button>
+  </div>
+  <nav class="menu" id="mobile-menu" aria-label="Main" hidden>
+    {mainNav.map((item) => <a href={item.href}>{item.label}</a>)}
+    <a href={links.account}>My Account</a>
+    <a href={site.phoneHref}>Contact us on {site.phone}</a>
+  </nav>
+</header>
+
+<style>
+  .header { background: var(--white); }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    max-width: 1288px;
+    min-height: 80px;
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+  .logo { color: var(--green); font-size: 28px; }
+  .wide { display: flex; align-items: center; gap: 32px; }
+  .actions { gap: 24px; }
+  .wide a { color: var(--ink); line-height: 44px; text-decoration: none; white-space: nowrap; }
+  .wide .call {
+    padding: 0 18px;
+    border: 1px solid var(--green);
+    border-radius: 999px;
+    color: var(--green);
+    line-height: 46px;
+  }
+  .toggle {
+    display: none;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-right: -12px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .toggle path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .toggle[aria-expanded='false'] .close-icon,
+  .toggle[aria-expanded='true'] .open-icon { display: none; }
+  .menu { padding: 4px 24px 24px; }
+  .menu a {
+    display: block;
+    border-top: 1px solid var(--border);
+    color: var(--ink);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 54px;
+    text-decoration: none;
+  }
+  @media (max-width: 1079px) {
+    .wide { display: none; }
+    .toggle { display: grid; }
+  }
+  @media (min-width: 1080px) {
+    .menu { display: none; }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.toggle');
+  const menu = document.querySelector<HTMLElement>('#mobile-menu');
+
+  function setOpen(open: boolean) {
+    if (!toggle || !menu) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.hidden = !open;
+  }
+
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  menu?.addEventListener('click', (event) => {
+    if ((event.target as HTMLElement).closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu && !menu.hidden) {
+      setOpen(false);
+      toggle?.focus();
+    }
+  });
+</script>

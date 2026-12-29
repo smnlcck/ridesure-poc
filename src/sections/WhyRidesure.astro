@@ -1,0 +1,72 @@
+---
+import { site } from '../data/site';
+
+const reasons = [
+  {
+    title: 'Trusted expertise',
+    text: 'A specialist broker for taxi and delivery drivers, and part of NFP, an Aon company.',
+    icon: '<circle cx="12" cy="9" r="5"/><path d="M2 26c0-7 4-10 10-10 3 0 5 .7 7 2.3V26Z"/><path d="M24 12l5 2v4c0 4-2 6-5 7-3-1-5-3-5-7v-4Z"/>',
+  },
+  {
+    title: 'Flexible policy lengths',
+    text: 'Take out cover for 30 days at a time, or for the full year.',
+    icon: '<path d="M5 6h3V3h3v3h10V3h3v3h3v6H5Z M5 14h22v13H5Z M9 18v5h5v-5Z"/>',
+  },
+  {
+    title: 'Cover that fits your work',
+    text: 'Delivery drivers can cover personal trips and paid work on one policy.',
+    icon: '<path d="M6 3h14l6 6v20H6Z M10 13v3h12v-3Z M10 19v3h8v-3Z"/>',
+  },
+  {
+    title: 'Help with claims',
+    text: `Report an accident or a claim by phone on ${site.claimsPhone}.`,
+    icon: '<path d="M3 5h26v17H16l-7 6v-6H3Z M8 10v3h16v-3Z M8 15v3h10v-3Z"/>',
+  },
+  {
+    title: 'Customer support',
+    text: `Speak to our team on ${site.phone}, ${site.hours}.`,
+    icon: '<path d="M7 3l6 1 1.5 7-4 3c1.5 3.5 4 6 7.5 7.5l3-4 7 1.5 1 6c0 2-1.5 3-3.5 3C13 29 3 19 3 6.5 3 4.5 5 3 7 3Z"/>',
+  },
+  {
+    title: 'Quotes prepared for you',
+    text: 'Our staff look at your details and prepare each quote themselves.',
+    icon: '<path d="M4 7h24v18H4Z M7 10v3h6v-3Z M7 16v2h18v-2Z M7 20v2h12v-2Z"/>',
+  },
+];
+---
+
+<section id="why" class="wrap section stack">
+  <h2 class="heading">Why should you choose Ridesure?</h2>
+  <div class="grid">
+    {
+      reasons.map((reason) => (
+        <div class="card">
+          <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" set:html={reason.icon} />
+          <div class="copy">
+            <h3>{reason.title}</h3>
+            <p>{reason.text}</p>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+    gap: clamp(12px, 1.7vw, 24px);
+  }
+  .card { display: flex; flex-direction: column; gap: 46px; padding: 30px; border: 1px solid var(--border); border-radius: 12px; }
+  svg { flex: none; fill: var(--dark-green); fill-rule: evenodd; }
+  .copy { display: flex; flex-direction: column; gap: 12px; }
+  h3 { color: var(--green); font-size: 24px; font-weight: 500; line-height: 1.2; letter-spacing: -0.03em; }
+  p { color: var(--muted); line-height: 1.6; }
+  @media (max-width: 699px) {
+    .card { flex-direction: row; gap: 16px; padding: 20px; }
+    .copy { gap: 6px; }
+    h3 { font-size: 20px; }
+    p { line-height: 1.5; }
+  }
+</style>
