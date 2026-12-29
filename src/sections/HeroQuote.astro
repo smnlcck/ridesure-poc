@@ -22,12 +22,11 @@ const questions = [
     ],
   },
   {
-    name: 'start',
-    label: 'When do you need cover?',
+    name: 'term',
+    label: 'Policy Term',
     choices: [
-      { value: 'now', label: 'As soon as possible' },
-      { value: 'month', label: 'Within a month' },
-      { value: 'later', label: 'Later' },
+      { value: 'annual', label: 'Annual cover' },
+      { value: '30-day', label: '30 day cover' },
     ],
   },
 ];
@@ -108,17 +107,22 @@ const questions = [
   .box-title { font-size: clamp(28px, 2.4vw, 34px); font-weight: 600; line-height: 1.1; letter-spacing: -0.035em; }
   fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   legend { margin-bottom: 12px; padding: 0; font-weight: 600; }
-  .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+  /* Equal widths that fill the box, however many choices there are. */
+  .choices { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
   label { position: relative; cursor: pointer; }
   label span {
     display: flex;
     align-items: center;
-    min-height: 48px;
-    padding: 0 18px;
+    justify-content: center;
+    height: 100%;
+    min-height: 52px;
+    padding: 6px 10px;
     border: 2px solid #a9c7b5;
     border-radius: 999px;
     background: var(--white);
     font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
     transition: background 0.15s, border-color 0.15s, color 0.15s;
   }
   label:hover span { border-color: var(--green); }
@@ -135,6 +139,9 @@ const questions = [
     font-size: 18px;
     font-weight: 600;
     text-decoration: none;
+  }
+  @media (max-width: 359px) {
+    label span { padding-inline: 4px; font-size: 14px; }
   }
   /* Show the button that matches the chosen vehicle. */
   .box:has([value='taxi']:checked) .for-delivery,
