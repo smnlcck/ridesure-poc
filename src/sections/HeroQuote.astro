@@ -2,12 +2,16 @@
 // Alternative hero: headline on the left, quote starter on the right.
 // To use it as the main hero, move <HeroQuote /> to the top of src/pages/index.astro,
 // remove <Hero /> and set heading="h1".
+import ShimmerText from '../components/ShimmerText.astro';
 import { links, site } from '../data/site';
 
 interface Props {
   heading?: 'h1' | 'h2';
 }
 const { heading: Heading = 'h2' } = Astro.props;
+
+// The words between *asterisks* get the lime shimmer.
+const title = '*Insurance* for *people* who drive for a *living*';
 
 // The first choice in each list is selected to begin with.
 // The answers are not sent anywhere yet: that comes with the quote form pages.
@@ -34,7 +38,7 @@ const questions = [
 
 <section id="hero-quote" class="wrap hero-quote">
   <div class="copy">
-    <Heading class="title">Insurance for people who drive for a living</Heading>
+    <Heading class="title"><ShimmerText text={title} /></Heading>
     <p class="lead">
       Cover for taxi and food delivery drivers across Ireland. Send us your details and our team will prepare your quote.
     </p>

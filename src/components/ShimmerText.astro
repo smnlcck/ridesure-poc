@@ -1,0 +1,46 @@
+---
+// Text where the words between *asterisks* start pale, then turn lime and settle
+// into the text colour, letter by letter, the first time they scroll into view.
+// Example: <ShimmerText text="Insurance for *people* who drive" />
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+
+let letter = 0;
+const parts = text
+  .split(/\*(.+?)\*/)
+  .map((part, i) =>
+    i % 2 ? { letters: [...part].map((char) => ({ char, order: letter++ })) } : { plain: part },
+  );
+---
+
+<span class="sr-only">{text.replaceAll('*', '')}</span>
+<span class="shimmer" aria-hidden="true">{parts.map((part) => part.letters ? part.letters.map(({ char, order }) => <span class="letter" style={`--order: ${order}`}>{char}</span>) : part.plain)}</span>
+
+<style>
+  /* Visitors with reduced motion, or without JavaScript, just see the finished text. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .letter { color: #dfe8e3; }
+    .play .letter { animation: shimmer 0.9s calc(var(--order) * 45ms) linear both; }
+  }
+  @keyframes shimmer {
+    0% { color: #dfe8e3; }
+    40% { color: var(--lime); }
+    100% { color: inherit; }
+  }
+</style>
+
+<script>
+  const observer = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('play');
+        observer.unobserve(entry.target);
+      }),
+    // Wait until the text is well inside the screen.
+    { rootMargin: '0px 0px -25% 0px' },
+  );
+  document.querySelectorAll('.shimmer').forEach((text) => observer.observe(text));
+</script>
