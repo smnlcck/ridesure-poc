@@ -20,6 +20,7 @@ Then open http://localhost:4321/ridesure-poc. `npm run build` makes the finished
 | Which homepage sections show, and their order | `src/pages/index.astro` |
 | The same for the Taxi Insurance page | `src/pages/taxi-insurance.astro` |
 | The wording or layout of one section | its file in `src/sections/` |
+| What each policy covers | `src/data/cover.ts` |
 | Brand colours | the top of `src/styles/global.css` |
 | Phone, email, address, legal text, menus and links | `src/data/site.ts` |
 | Photos | `src/assets/` |
@@ -32,8 +33,8 @@ Every push to `main` updates the GitHub Pages site, using `.github/workflows/pag
 
 ## Still to do
 
-- **Pages:** only the homepage and the Taxi Insurance page exist. Links to other pages point to sections of these until those pages are built (`links` in `src/data/site.ts`).
+- **Pages:** only the homepage and the Taxi Insurance page exist. Links to other pages point to homepage sections until those pages are built (`links` in `src/data/site.ts`).
 - **Placeholders:** the three testimonials (`src/sections/Testimonials.astro`) and the three articles are sample content.
-- **Cover to confirm with Ridesure:** the "Ask us" boxes in `src/sections/ComparePlans.astro`.
+- **Cover to confirm with Ridesure:** the "Ask us" values for delivery drivers in `src/data/cover.ts`.
 - **Legal wording:** Ridesure needs to approve the insurer statement in the footer.
 - **Before launch:** remove the `noindex` line in `src/layouts/Base.astro`.
