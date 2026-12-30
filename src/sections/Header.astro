@@ -36,7 +36,6 @@ import { links, mainNav, site } from '../data/site';
         </ul>
       </nav>
       <div class="contact">
-        <a href={site.phoneHref}>{site.phone}</a>
         <a href={`mailto:${site.email}`}>{site.email}</a>
         <p>{site.hours}</p>
       </div>
@@ -79,7 +78,7 @@ import { links, mainNav, site } from '../data/site';
   .open .bar { background: var(--lime); box-shadow: none; transition-delay: 0s; }
 
   .account, .quote { background: var(--white); }
-  .logo { color: var(--green); font-size: 34px; }
+  .logo { padding-left: 24px; color: var(--green); font-size: 34px; }
   .actions { display: flex; align-items: center; gap: 12px; }
   .account {
     display: grid;
@@ -201,7 +200,7 @@ import { links, mainNav, site } from '../data/site';
   @media (max-width: 759px) {
     .header { --size: 44px; --pad: 5px; --space: 12px; }
     .bar { padding-inline: 16px 12px; }
-    .logo { font-size: 28px; }
+    .logo { padding-left: 0; font-size: 28px; }
     .account, .word { display: none; }
     .pill { font-size: 15px; }
     .quote { padding-inline: 18px; }
