@@ -2,8 +2,8 @@
 import { links } from '../data/site';
 
 const cards = [
-  { title: 'Taxi Insurance quote', text: 'Taxi and private hire insurance for licensed drivers', href: links.taxiQuote },
-  { title: 'Delivery Driver Insurance quote', text: 'For drivers and riders who deliver food', href: links.deliveryQuote },
+  { title: 'Taxi Insurance Quote', text: 'Taxi and private hire insurance for licensed drivers', href: links.taxiQuote },
+  { title: 'Delivery Insurance Quote', text: 'For drivers and riders who deliver food', href: links.deliveryQuote },
 ];
 ---
 
@@ -44,7 +44,7 @@ const cards = [
     color: var(--white);
     text-decoration: none;
   }
-  .title { font-size: clamp(25px, 2.4vw, 30px); font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; }
+  .title { font-size: clamp(25px, 2.4vw, 30px); font-weight: 500; line-height: 1.15; letter-spacing: -0.03em; }
   .text { font-weight: 500; line-height: 1.4; }
   .action {
     display: flex;
@@ -57,4 +57,7 @@ const cards = [
   }
   .arrow { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--lime); }
   .arrow path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 359px) {
+    .title { font-size: 21px; }
+  }
 </style>
