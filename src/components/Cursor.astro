@@ -1,0 +1,66 @@
+---
+// A large circle that replaces the mouse pointer and shrinks while the button is pressed.
+// It flips light and dark underneath it, so it shows on any background and keeps the greens green.
+// Touch screens, high contrast settings and pages without JavaScript keep the normal pointer.
+---
+
+<div class="cursor" aria-hidden="true"></div>
+
+<style>
+  .cursor {
+    position: fixed;
+    top: -32px;
+    left: -32px;
+    z-index: 100;
+    display: none;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    -webkit-backdrop-filter: invert(1) hue-rotate(180deg);
+    backdrop-filter: invert(1) hue-rotate(180deg);
+    /* A faint ring, for mid-grey parts of photos where flipping changes little. */
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: scale 0.4s cubic-bezier(0.34, 1.3, 0.64, 1), opacity 0.2s;
+  }
+  .cursor:global(.visible) { opacity: 1; }
+  .cursor:global(.pressed) { scale: 0.625; }
+
+  @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+    :global(html.has-cursor) .cursor { display: block; }
+    :global(html.has-cursor), :global(html.has-cursor *) { cursor: none !important; }
+    /* Fields you type in keep the normal text pointer. */
+    :global(html.has-cursor :is(textarea, select, [contenteditable='true'], input:not([type='radio'], [type='checkbox'], [type='button'], [type='submit']))) { cursor: auto !important; }
+  }
+</style>
+
+<script>
+  const cursor = document.querySelector<HTMLElement>('.cursor');
+  const mouse = window.matchMedia('(hover: hover) and (pointer: fine) and (forced-colors: none)');
+  const FIELDS =
+    "textarea, select, [contenteditable='true'], input:not([type='radio'], [type='checkbox'], [type='button'], [type='submit'])";
+
+  if (cursor && CSS.supports('(backdrop-filter: invert(1)) or (-webkit-backdrop-filter: invert(1))')) {
+    const root = document.documentElement;
+    const hide = () => cursor.classList.remove('visible', 'pressed');
+
+    window.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'mouse' || !mouse.matches) return;
+      // The normal pointer goes only once the circle has a position to show.
+      root.classList.add('has-cursor');
+      cursor.style.translate = `${event.clientX}px ${event.clientY}px`;
+      const field = event.target instanceof Element && event.target.closest(FIELDS);
+      cursor.classList.toggle('visible', !field);
+    }, { passive: true });
+    window.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'mouse') cursor.classList.add('pressed');
+      else hide();
+    });
+    for (const end of ['pointerup', 'pointercancel', 'dragend']) {
+      window.addEventListener(end, () => cursor.classList.remove('pressed'));
+    }
+    root.addEventListener('mouseleave', hide);
+    window.addEventListener('blur', hide);
+  }
+</script>
