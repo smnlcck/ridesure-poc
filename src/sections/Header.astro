@@ -1,5 +1,6 @@
 ---
-// Floating header with a drop-down menu.
+// Header with a drop-down menu. It has its own space at the top of the page,
+// and floats over the page when it returns on scrolling up.
 // The menu items are in src/data/site.ts.
 import { links, mainNav, site } from '../data/site';
 ---
@@ -47,24 +48,26 @@ import { links, mainNav, site } from '../data/site';
   .header {
     --size: 56px;
     --pad: 8px;
+    --space: 14px; /* above and below the header */
     --out: cubic-bezier(0.33, 1, 0.68, 1);
     --spring: cubic-bezier(0.3, 1.7, 0.5, 1);
     position: relative;
     z-index: 50;
+    height: calc(var(--size) + 2 * var(--pad) + 2 * var(--space));
     color: var(--dark-green);
   }
 
-  /* The floating row: logo on the left, buttons on the right. */
+  /* The row that stays in reach: logo on the left, buttons on the right. */
   .bar {
     position: fixed;
-    top: calc(var(--strip) + 28px);
+    top: calc(var(--strip) + var(--space));
     left: 0;
     right: 0;
     z-index: 2;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-inline: 48px;
+    padding-inline: 24px;
     pointer-events: none;
   }
   .logo, .actions { pointer-events: auto; transition: translate 0.46s var(--out); }
@@ -170,7 +173,7 @@ import { links, mainNav, site } from '../data/site';
     align-items: flex-end;
     justify-content: space-between;
     gap: 32px 48px;
-    padding-top: calc(var(--strip) + 132px);
+    padding-top: calc(var(--strip) + 124px);
     padding-bottom: 64px;
   }
   ul { display: flex; flex-direction: column; align-items: flex-start; padding: 0; list-style: none; }
@@ -198,14 +201,14 @@ import { links, mainNav, site } from '../data/site';
   .contact p { margin-top: 6px; font-size: 16px; }
 
   @media (max-width: 759px) {
-    .header { --size: 44px; --pad: 5px; }
-    .bar { top: calc(var(--strip) + 24px); padding-inline: 24px; }
+    .header { --size: 44px; --pad: 5px; --space: 12px; }
+    .bar { padding-inline: 12px; }
     .logo { padding-inline: 20px; font-size: 23px; }
     .account, .word { display: none; }
     .pill { font-size: 15px; }
     .quote { padding-inline: 18px; }
     .toggle { padding: 0 13px; }
-    .panel { padding: calc(var(--strip) + 104px) 24px 40px; }
+    .panel { padding: calc(var(--strip) + 96px) 24px 40px; }
     .menu li a { line-height: 1.45; }
   }
 </style>

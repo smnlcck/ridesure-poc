@@ -86,11 +86,10 @@ const slides = [
 </section>
 
 <style>
-  /* The header floats over the top of this section. */
-  .hero { padding: 12px 24px 0; }
+  .hero { padding-inline: 24px; }
   .frame {
     position: relative;
-    height: 600px;
+    height: 500px;
     overflow: hidden;
     border-radius: 32px;
     background: var(--dark-green);
@@ -120,7 +119,7 @@ const slides = [
     align-items: flex-start;
     justify-content: center;
     gap: 24px;
-    padding: 112px 56px 40px;
+    padding: 32px 56px;
     background: linear-gradient(90deg, rgb(10 31 21 / 0.86) 0%, rgb(10 31 21 / 0.62) 38%, rgb(10 31 21 / 0) 68%);
     font-size: 18px;
   }
@@ -173,7 +172,7 @@ const slides = [
   }
   @media (max-width: 759px) {
     .hero { padding-inline: 12px; }
-    .frame { height: 620px; }
+    .frame { height: 560px; }
     .photo { object-position: var(--focus-phone); }
     .content {
       justify-content: flex-end;
