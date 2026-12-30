@@ -1,7 +1,14 @@
 ---
 import { site } from '../data/site';
 
-const questions = [
+interface Props {
+  title?: string;
+  lead?: string;
+  questions?: { q: string; a: string }[];
+}
+
+// The homepage questions. Other pages pass in their own.
+const homeQuestions = [
   {
     q: 'What types of insurance do you offer?',
     a: 'Insurance for taxi drivers and for food delivery drivers. Taxi cover is comprehensive. Delivery cover is comprehensive for cars, and third party only for scooters, mopeds and motorbikes up to 125cc.',
@@ -23,12 +30,17 @@ const questions = [
     a: 'Send us your details online. Our staff look at them, prepare your quote and send it to you.',
   },
 ];
+const {
+  title = 'Frequently Asked Questions',
+  lead = 'Straight answers about cover, claims and quotes.',
+  questions = homeQuestions,
+} = Astro.props;
 ---
 
 <section id="faq" class="faq">
   <div class="intro">
-    <h2 class="heading">Frequently Asked Questions</h2>
-    <p class="lead">Straight answers about cover, claims and quotes.</p>
+    <h2 class="heading">{title}</h2>
+    <p class="lead">{lead}</p>
   </div>
   <div class="list">
     {

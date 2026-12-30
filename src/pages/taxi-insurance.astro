@@ -1,0 +1,49 @@
+---
+// The Taxi Insurance page. Each section is its own file in src/sections.
+// To hide a section, remove its line here. To reorder, move the line.
+import Base from '../layouts/Base.astro';
+import Header from '../sections/Header.astro';
+import TaxiHero from '../sections/TaxiHero.astro';
+import ComparePlans from '../sections/ComparePlans.astro';
+import TaxiEligibility from '../sections/TaxiEligibility.astro';
+import TaxiOptions from '../sections/TaxiOptions.astro';
+import Faq from '../sections/Faq.astro';
+import TaxiQuote from '../sections/TaxiQuote.astro';
+import Footer from '../sections/Footer.astro';
+import { site } from '../data/site';
+
+const questions = [
+  {
+    q: 'Does the policy cover private hire work?',
+    a: 'Yes. It covers taxi and private hire work, where you carry pre-booked passengers for payment.',
+  },
+  {
+    q: 'What happens after I ask for a quote?',
+    a: 'Our staff look at your details, prepare your quote and send it to you. Your quote and policy documents show the exact cover, exclusions and excesses.',
+  },
+  {
+    q: 'How do I make a claim?',
+    a: `Call our claims line on ${site.claimsPhone} as soon as you can, even if you don’t plan to claim right away.`,
+  },
+  {
+    q: 'What should I have ready when I report an accident?',
+    a: 'Your policy number, the registration of every vehicle involved, and the date, time and place of the accident. If you have them, include the other driver’s details, witness details, photos or videos, and the Garda reference number.',
+  },
+];
+---
+
+<Base
+  title="Taxi insurance | Ridesure"
+  description="Comprehensive insurance for taxi and private hire drivers in Ireland, with 30 day or annual cover."
+>
+  <Header />
+  <main>
+    <TaxiHero />
+    <ComparePlans />
+    <TaxiEligibility />
+    <TaxiOptions />
+    <Faq title="Taxi insurance questions" lead="Straight answers about cover, quotes and claims." questions={questions} />
+    <TaxiQuote />
+  </main>
+  <Footer />
+</Base>
