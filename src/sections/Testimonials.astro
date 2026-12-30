@@ -10,12 +10,10 @@ import driverFace from '../assets/face-driver.jpg';
 import taxiFace from '../assets/face-taxi.jpg';
 import deliveryFace from '../assets/face-delivery.jpg';
 
-// Placeholder copy and photos: replace with real reviews, used with permission,
-// and remove "sample: true" from each one you replace.
+// Placeholder copy and photos: replace with real reviews, used with permission.
 // "focus" is the part of the photo to keep in view: [desktop, phone].
 const testimonials = [
   {
-    sample: true,
     quote: 'Add a short customer review here. One or two sentences about getting a quote works well.',
     name: 'Customer name',
     detail: 'Taxi driver',
@@ -24,7 +22,6 @@ const testimonials = [
     focus: ['50% 30%', '88% 50%'],
   },
   {
-    sample: true,
     quote: 'Add a second review here. It could be about renewing a policy or speaking to the team.',
     name: 'Customer name',
     detail: 'Taxi owner',
@@ -33,7 +30,6 @@ const testimonials = [
     focus: ['18% 50%', '60% 50%'],
   },
   {
-    sample: true,
     quote: 'Add a third review here. It could be about how a claim was handled.',
     name: 'Customer name',
     detail: 'Delivery rider',
@@ -60,10 +56,6 @@ const testimonials = [
             />
           </div>
           <div class="card">
-            <div class="top">
-              <Image class="face" src={item.face} alt="" width={96} height={96} />
-              {item.sample && <span class="sample">Sample review</span>}
-            </div>
             <blockquote>
               <svg width="24" height="18" viewBox="0 0 24 18" aria-hidden="true">
                 <path d="M0 18V9.5C0 4 3 .8 9 0v3.6C6.3 4.2 5 5.6 5 8h4v10Zm14 0V9.5C14 4 17 .8 23 0v3.6C20.3 4.2 19 5.6 19 8h4v10Z" />
@@ -71,8 +63,11 @@ const testimonials = [
               {item.quote}
             </blockquote>
             <figcaption>
-              <strong>{item.name}</strong>
-              <span>{item.detail}</span>
+              <Image class="face" src={item.face} alt="" width={96} height={96} />
+              <div>
+                <strong>{item.name}</strong>
+                <span>{item.detail}</span>
+              </div>
             </figcaption>
           </div>
         </figure>
@@ -99,32 +94,26 @@ const testimonials = [
     border-radius: var(--radius);
     background: var(--white);
   }
-  .top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 22px 24px;
-    border-bottom: 1px solid var(--border);
-  }
-  .face { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
-  .sample { padding: 4px 12px; border-radius: 999px; background: var(--lime); font-size: 14px; font-weight: 500; }
+  .face { flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
   blockquote {
-    margin-block: auto;
-    padding: 24px;
+    margin-bottom: auto;
+    padding: 32px 32px 24px;
     font-size: clamp(21px, 1.7vw, 24px);
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.25;
     letter-spacing: -0.03em;
     text-wrap: pretty;
   }
   svg { display: block; margin-bottom: 14px; fill: var(--green); }
-  figcaption { display: flex; flex-direction: column; gap: 2px; padding: 0 24px 24px; }
-  strong { font-size: clamp(20px, 1.7vw, 24px); font-weight: 500; line-height: 1.25; letter-spacing: -0.03em; }
+  figcaption { display: flex; align-items: center; gap: 14px; padding: 0 32px 32px; }
+  strong { display: block; font-size: 20px; font-weight: 500; line-height: 1.25; letter-spacing: -0.03em; }
   figcaption span { color: var(--muted); font-size: 14px; }
 
   @media (max-width: 759px) {
     .testimonials { --edge: 12px; --gap: 12px; --radius: 24px; }
-    .card { min-height: min(400px, 100% - 32px); }
+    .card { min-height: min(360px, 100% - 32px); }
+    blockquote { padding: 24px; }
+    figcaption { padding: 0 24px 24px; }
   }
 
   @media (max-width: 759px), (orientation: portrait) {
