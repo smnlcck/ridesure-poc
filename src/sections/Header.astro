@@ -1,6 +1,6 @@
 ---
 // Header with a drop-down menu. It has its own space at the top of the page,
-// and floats over the page when it returns on scrolling up.
+// and comes back when scrolling up.
 // The menu items are in src/data/site.ts.
 import { links, mainNav, site } from '../data/site';
 ---
@@ -53,35 +53,33 @@ import { links, mainNav, site } from '../data/site';
     --spring: cubic-bezier(0.3, 1.7, 0.5, 1);
     position: relative;
     z-index: 50;
-    height: calc(var(--size) + 2 * var(--pad) + 2 * var(--space));
+    --height: calc(var(--size) + 2 * var(--pad) + 2 * var(--space));
+    height: var(--height);
     color: var(--dark-green);
   }
 
-  /* The row that stays in reach: logo on the left, buttons on the right. */
+  /* The white bar: logo on the left, buttons on the right. */
   .bar {
     position: fixed;
-    top: calc(var(--strip) + var(--space));
+    top: var(--strip);
     left: 0;
     right: 0;
     z-index: 2;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    height: var(--height);
     padding-inline: 24px;
-    pointer-events: none;
+    background: var(--white);
+    transition: translate 0.46s var(--out), box-shadow 0.3s, background 0.2s 0.35s;
   }
-  .logo, .actions { pointer-events: auto; transition: translate 0.46s var(--out); }
-  .tucked .logo { translate: calc(-100% - 60px); }
-  .tucked .actions { translate: calc(100% + 60px); }
+  .scrolled .bar { box-shadow: 0 1px 0 var(--border); }
+  .tucked .bar { translate: 0 calc(-100% - var(--strip)); }
+  /* The bar turns lime with the menu, which slides out from behind it. */
+  .open .bar { background: var(--lime); box-shadow: none; transition-delay: 0s; }
 
-  .logo, .account, .quote { background: var(--white); }
-  .logo {
-    padding: 0 26px;
-    border-radius: 999px;
-    color: var(--green);
-    font-size: 27px;
-    line-height: calc(var(--size) + 2 * var(--pad));
-  }
+  .account, .quote { background: var(--white); }
+  .logo { color: var(--green); font-size: 34px; }
   .actions { display: flex; align-items: center; gap: 12px; }
   .account {
     display: grid;
@@ -92,7 +90,7 @@ import { links, mainNav, site } from '../data/site';
     color: inherit;
   }
   .account svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
-  .logo, .account { box-shadow: 0 2px 16px rgb(10 31 21 / 0.1); }
+  .account { box-shadow: 0 2px 16px rgb(10 31 21 / 0.1); }
   .pill {
     display: flex;
     padding: var(--pad);
@@ -202,8 +200,8 @@ import { links, mainNav, site } from '../data/site';
 
   @media (max-width: 759px) {
     .header { --size: 44px; --pad: 5px; --space: 12px; }
-    .bar { padding-inline: 12px; }
-    .logo { padding-inline: 20px; font-size: 23px; }
+    .bar { padding-inline: 16px 12px; }
+    .logo { font-size: 28px; }
     .account, .word { display: none; }
     .pill { font-size: 15px; }
     .quote { padding-inline: 18px; }
@@ -243,13 +241,24 @@ import { links, mainNav, site } from '../data/site';
     });
 
     // Tuck the header away while scrolling down, and bring it back when scrolling up.
+    // It also stays away after a jump to a section, so that it never covers the heading.
     let last = window.scrollY;
+    let jumping = false;
+    let jumpTimer = 0;
+    document.addEventListener('click', (event) => {
+      const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[href*="#"]');
+      if (!link) return;
+      jumping = true;
+      clearTimeout(jumpTimer);
+      jumpTimer = window.setTimeout(() => (jumping = false), 1500);
+    });
     window.addEventListener(
       'scroll',
       () => {
         const y = window.scrollY;
         if (Math.abs(y - last) < 6) return;
-        header.classList.toggle('tucked', y > last && y > 120 && !isOpen());
+        header.classList.toggle('scrolled', y > 10);
+        header.classList.toggle('tucked', (y > last || jumping) && y > 120 && !isOpen());
         last = y;
       },
       { passive: true },
