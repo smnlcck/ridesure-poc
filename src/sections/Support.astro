@@ -5,6 +5,15 @@ import adviser from '../assets/adviser.jpg';
 import form from '../assets/form.jpg';
 import { links } from '../data/site';
 
+const needs = [
+  'Licensed to drive a taxi',
+  'Two years on a full licence',
+  'Aged 21 to 64',
+  'Based in Ireland',
+  'Up to 9 seats',
+  'Your claims history',
+];
+
 const sizes = '(max-width: 900px) 100vw, 600px';
 ---
 
@@ -25,7 +34,22 @@ const sizes = '(max-width: 900px) 100vw, 600px';
       <div class="copy">
         <p class="tagline">Online quotations</p>
         <h2 class="heading">Get started fast with a few simple steps</h2>
-        <p class="lead">Send us your details online and our team will prepare your quote.</p>
+        <div class="lead">
+          <p>Send us your details online. What you’ll need for a taxi quote:</p>
+          <ul role="list">
+            {
+              needs.map((need) => (
+                <li>
+                  <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9.25" />
+                    <path d="m8 12.3 2.8 2.7 5.2-5.6" />
+                  </svg>
+                  {need}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
         <Button href={links.quote}>Get a quote</Button>
       </div>
       <Image class="photo" src={form} alt="A customer filling in a form with an adviser" widths={[450, 906]} sizes={sizes} />
@@ -45,5 +69,8 @@ const sizes = '(max-width: 900px) 100vw, 600px';
   .photo { width: 100%; height: auto; aspect-ratio: 1; border-radius: 16px; object-fit: cover; }
   .copy { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
   .copy .lead { max-width: 30em; margin-bottom: 12px; }
+  ul { display: grid; gap: 10px; margin-top: 16px; padding: 0; color: var(--ink); font-size: 17px; line-height: 24px; list-style: none; }
+  li { display: flex; gap: 10px; }
+  li svg { flex: none; fill: none; stroke: var(--green); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   .tagline { color: var(--green); font-weight: 500; }
 </style>
