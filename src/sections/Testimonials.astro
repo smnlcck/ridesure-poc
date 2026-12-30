@@ -10,28 +10,36 @@ import driverFace from '../assets/face-driver.jpg';
 import taxiFace from '../assets/face-taxi.jpg';
 import deliveryFace from '../assets/face-delivery.jpg';
 
-// Placeholder copy and photos: replace with real reviews, used with permission.
+// Dummy reviews, names and photos: replace with real reviews, used with permission.
+// Each line in "quote" is a paragraph.
 // "focus" is the part of the photo to keep in view: [desktop, phone].
 const testimonials = [
   {
-    quote: 'Add a short customer review here. One or two sentences about getting a quote works well.',
-    name: 'Customer name',
+    quote: [
+      '(Dummy text) I’ve been with them for a number of years now and couldn’t be happier with the service. Always friendly, helpful and quick to respond to any queries.',
+      'Getting my taxi insurance sorted has never been easier. Would happily recommend them to any taxi driver.',
+    ],
+    name: 'John Smith',
     detail: 'Taxi driver',
     photo: driver,
     face: driverFace,
     focus: ['50% 30%', '88% 50%'],
   },
   {
-    quote: 'Add a second review here. It could be about renewing a policy or speaking to the team.',
-    name: 'Customer name',
+    quote: [
+      '(Dummy text) Excellent service from start to finish. The team made the whole process straightforward, explained everything clearly and found me a competitive quote. It’s reassuring to deal with people who understand the needs of taxi drivers.',
+    ],
+    name: 'Sandro Luiz',
     detail: 'Taxi owner',
     photo: taxi,
     face: taxiFace,
     focus: ['18% 50%', '60% 50%'],
   },
   {
-    quote: 'Add a third review here. It could be about how a claim was handled.',
-    name: 'Customer name',
+    quote: [
+      '(Dummy text) It’s nice to deal with a company where you’re treated like a person rather than just another policy number. The staff are always approachable, knowledgeable and happy to help. A refreshing change.',
+    ],
+    name: 'Will Fitzmaurice',
     detail: 'Delivery rider',
     photo: delivery,
     face: deliveryFace,
@@ -60,7 +68,7 @@ const testimonials = [
               <svg width="24" height="18" viewBox="0 0 24 18" aria-hidden="true">
                 <path d="M0 18V9.5C0 4 3 .8 9 0v3.6C6.3 4.2 5 5.6 5 8h4v10Zm14 0V9.5C14 4 17 .8 23 0v3.6C20.3 4.2 19 5.6 19 8h4v10Z" />
               </svg>
-              {item.quote}
+              {item.quote.map((paragraph) => <p>{paragraph}</p>)}
             </blockquote>
             <figcaption>
               <Image class="face" src={item.face} alt="" width={96} height={96} />
@@ -104,6 +112,7 @@ const testimonials = [
     letter-spacing: -0.03em;
     text-wrap: pretty;
   }
+  blockquote p + p { margin-top: 0.6em; }
   svg { display: block; margin-bottom: 14px; fill: var(--green); }
   figcaption { display: flex; align-items: center; gap: 14px; padding: 0 32px 32px; }
   strong { display: block; font-size: 20px; font-weight: 500; line-height: 1.25; letter-spacing: -0.03em; }
@@ -112,7 +121,7 @@ const testimonials = [
   @media (max-width: 759px) {
     .testimonials { --edge: 12px; --gap: 12px; --radius: 24px; }
     .card { min-height: min(360px, 100% - 32px); }
-    blockquote { padding: 24px; }
+    blockquote { padding: 24px; font-size: clamp(17px, 5.2vw, 21px); }
     figcaption { padding: 0 24px 24px; }
   }
 
