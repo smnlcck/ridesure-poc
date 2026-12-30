@@ -1,7 +1,6 @@
 ---
 import '@fontsource-variable/inter';
 import '../styles/global.css';
-import ConceptNotice from '../components/ConceptNotice.astro';
 import { home, site } from '../data/site';
 
 interface Props {
@@ -23,8 +22,6 @@ const { title, description = site.description } = Astro.props;
     <title>{title}</title>
   </head>
   <body id="top">
-    {/* Change or remove at launch. */}
-    <ConceptNotice />
     <slot />
   </body>
 </html>

@@ -61,7 +61,7 @@ import { links, mainNav, site } from '../data/site';
   /* The white bar: logo on the left, buttons on the right. */
   .bar {
     position: fixed;
-    top: var(--strip);
+    top: 0;
     left: 0;
     right: 0;
     z-index: 2;
@@ -74,7 +74,7 @@ import { links, mainNav, site } from '../data/site';
     transition: translate 0.46s var(--out), box-shadow 0.3s, background 0.2s 0.35s;
   }
   .scrolled .bar { box-shadow: 0 1px 0 var(--border); }
-  .tucked .bar { translate: 0 calc(-100% - var(--strip)); }
+  .tucked .bar { translate: 0 calc(-100% - 2px); }
   /* The bar turns lime with the menu, which slides out from behind it. */
   .open .bar { background: var(--lime); box-shadow: none; transition-delay: 0s; }
 
@@ -171,7 +171,7 @@ import { links, mainNav, site } from '../data/site';
     align-items: flex-end;
     justify-content: space-between;
     gap: 32px 48px;
-    padding-top: calc(var(--strip) + 124px);
+    padding-top: 124px;
     padding-bottom: 64px;
   }
   ul { display: flex; flex-direction: column; align-items: flex-start; padding: 0; list-style: none; }
@@ -206,7 +206,7 @@ import { links, mainNav, site } from '../data/site';
     .pill { font-size: 15px; }
     .quote { padding-inline: 18px; }
     .toggle { padding: 0 13px; }
-    .panel { padding: calc(var(--strip) + 96px) 24px 40px; }
+    .panel { padding: 96px 24px 40px; }
     .menu li a { line-height: 1.45; }
   }
 </style>
