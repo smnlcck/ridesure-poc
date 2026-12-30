@@ -5,7 +5,7 @@ import { Image } from 'astro:assets';
 import Button from '../components/Button.astro';
 import driver from '../assets/driver.jpg';
 import taxi from '../assets/taxi.jpg';
-import delivery from '../assets/delivery.jpg';
+import doorstep from '../assets/doorstep.jpg';
 import form from '../assets/form.jpg';
 import team from '../assets/team.jpg';
 import { links } from '../data/site';
@@ -51,8 +51,8 @@ const articles = [
   },
   {
     example: true,
-    image: delivery,
-    focus: '85% 45%',
+    image: doorstep,
+    focus: '78% 50%',
     date: '2026-10-19',
     title: 'Why delivery work needs its own cover',
     text: 'How delivering food for payment differs from everyday driving.',
@@ -157,6 +157,12 @@ const formatDate = (date: string) =>
   h3 { font-size: 24px; font-weight: 500; line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance; }
   .text { margin-top: 8px; font-size: 15px; font-weight: 500; line-height: 1.4; letter-spacing: -0.02em; text-wrap: pretty; }
   .more { margin-top: 32px; }
+
+  /* On small cards the text reaches higher up the photo, so the shade grows with it. */
+  @media (max-width: 1099px) {
+    .copy { width: 100%; background: linear-gradient(rgb(10 31 21 / 0), rgb(10 31 21 / 0.62) 72px); }
+    .card .copy { padding-top: 56px; }
+  }
 
   @media (min-width: 760px) {
     .news { --gap: 32px; --card: min((100vw - 96px) / 2, 672px); }
