@@ -9,11 +9,8 @@ import { links, mainNav, site } from '../data/site';
   <div class="bar">
     <a class="wordmark logo" href={links.home} aria-label="Ridesure home">Ridesure</a>
     <div class="actions">
-      <a class="account" href={links.account} aria-label="My account">
-        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="8" r="4"></circle>
-          <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
-        </svg>
+      <a class="account" href={links.account}>
+        <span class="roll"><span data-label="My Account">My Account</span></span>
       </a>
       <div class="pill">
         <a class="quote" href={links.quote}>
@@ -77,28 +74,16 @@ import { links, mainNav, site } from '../data/site';
   /* The bar turns lime with the menu, which slides out from behind it. */
   .open .bar { background: var(--lime); box-shadow: none; transition-delay: 0s; }
 
-  .account, .quote { background: var(--white); }
   .logo { padding-left: 24px; color: var(--green); font-size: 34px; }
-  .actions { display: flex; align-items: center; gap: 12px; }
-  .account {
-    display: grid;
-    place-items: center;
-    width: var(--size);
-    height: var(--size);
-    border-radius: 50%;
-    color: inherit;
-  }
-  .account svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
-  .account { box-shadow: 0 2px 16px rgb(10 31 21 / 0.1); }
+  .actions { display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 600; }
+  .account { padding: 0 14px; color: inherit; line-height: var(--size); text-decoration: none; }
   .pill {
     display: flex;
     padding: var(--pad);
     border-radius: 999px;
     background: var(--lime);
-    font-size: 16px;
-    font-weight: 600;
   }
-  .quote { padding: 0 26px; border-radius: 999px; color: inherit; line-height: var(--size); text-decoration: none; }
+  .quote { padding: 0 26px; border-radius: 999px; background: var(--white); color: inherit; line-height: var(--size); text-decoration: none; }
   .toggle {
     display: flex;
     align-items: center;
@@ -117,7 +102,7 @@ import { links, mainNav, site } from '../data/site';
   .roll { display: block; height: var(--size); overflow: hidden; }
   .roll span { position: relative; display: block; transition: translate 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
   .roll span::after { content: attr(data-label); position: absolute; top: 100%; left: 0; }
-  .quote:hover .roll span { translate: 0 -100%; }
+  :is(.account, .quote):hover .roll span { translate: 0 -100%; }
 
   /* Three bars that turn into a cross. */
   .bars { position: relative; width: 24px; height: 18px; }
@@ -202,7 +187,7 @@ import { links, mainNav, site } from '../data/site';
     .bar { padding-inline: 16px 12px; }
     .logo { padding-left: 0; font-size: 28px; }
     .account, .word { display: none; }
-    .pill { font-size: 15px; }
+    .actions { font-size: 15px; }
     .quote { padding-inline: 18px; }
     .toggle { padding: 0 13px; }
     .panel { padding: 96px 24px 40px; }
