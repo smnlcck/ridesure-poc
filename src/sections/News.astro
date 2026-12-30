@@ -169,11 +169,11 @@ const formatDate = (date: string) =>
   /* The sideways scroll. The script below sets --x as the page scrolls. */
   @media (scripting: enabled) and (min-width: 760px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
     /* Cards shrink on short screens, so that a whole card and the button fit. */
-    .news { --card: min((100vw - 96px) / 2, 672px, (100svh - 200px) * 668 / 554); }
+    .news { --card: min((100vw - 96px) / 2, 672px, (100svh - 216px) * 668 / 554); }
     /* One pixel of page scroll moves the row by one pixel. */
     .scroller {
       --distance: calc(2 * var(--edge) + var(--count) * var(--card) + (var(--count) - 1) * var(--gap) - 100vw);
-      --stage: calc(var(--card) * 554 / 668 + 88px);
+      --stage: calc(var(--card) * 554 / 668 + 104px);
       height: calc(var(--stage) + max(0px, var(--distance)));
     }
     .stage { position: sticky; top: calc((100svh - var(--stage)) / 2); height: var(--stage); }

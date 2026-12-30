@@ -1,22 +1,56 @@
 ---
+// The button for calls to action in page sections. Its arrow turns on hover.
+// tone: "green" on white or pale backgrounds, "dark" on lime, "lime" for a page's main action.
 interface Props {
   href: string;
+  tone?: 'green' | 'dark' | 'lime';
 }
-const { href } = Astro.props;
+const { href, tone = 'green' } = Astro.props;
 ---
 
-<a class="button" href={href}><slot /></a>
+<a class:list={['button', tone]} href={href}>
+  <slot />
+  <span class="arrow" aria-hidden="true">
+    <svg width="20" height="20" viewBox="0 0 20 20"><path d="M5 15 15 5 M6.5 5H15v8.5" /></svg>
+  </span>
+</a>
 
 <style>
   .button {
+    --circle: 48px;
     display: inline-flex;
     align-items: center;
-    min-height: 56px;
-    padding: 0 28px;
+    gap: 20px;
+    padding: 8px 8px 8px 28px;
     border-radius: 999px;
-    background: var(--green);
-    color: var(--white);
+    background: var(--pill);
+    color: var(--text);
+    font-size: 18px;
     font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
     text-decoration: none;
+    transition: background 0.2s;
+  }
+  .green { --pill: var(--green); --pill-hover: var(--dark-green); --text: var(--white); --disc: var(--lime); --icon: var(--dark-green); }
+  .dark { --pill: var(--dark-green); --pill-hover: #0a2a1c; --text: var(--white); --disc: var(--lime); --icon: var(--dark-green); }
+  .lime { --pill: var(--lime); --pill-hover: #7fee49; --text: var(--dark-green); --disc: var(--dark-green); --icon: var(--lime); }
+  .arrow {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--circle);
+    height: var(--circle);
+    border-radius: 50%;
+    background: var(--disc);
+    color: var(--icon);
+    transition: transform 0.25s;
+  }
+  svg { fill: none; stroke: currentColor; stroke-width: 2; }
+  .button:hover { background: var(--pill-hover); filter: none; }
+  .button:hover .arrow, .button:focus-visible .arrow { transform: rotate(45deg); }
+
+  @media (min-width: 760px) {
+    .button { --circle: 56px; gap: 24px; padding-left: 40px; font-size: 22px; }
   }
 </style>

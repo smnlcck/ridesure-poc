@@ -1,4 +1,5 @@
 ---
+import Button from '../components/Button.astro';
 import { links, site } from '../data/site';
 ---
 
@@ -6,7 +7,7 @@ import { links, site } from '../data/site';
   <div class="box">
     <h2>Ready for your taxi quote?</h2>
     <p>Send us your details and our team will prepare your quote. Questions first? Email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
-    <a class="button" href={links.taxiQuote}>Get a taxi quote</a>
+    <div class="action"><Button href={links.taxiQuote} tone="dark">Get a taxi quote</Button></div>
   </div>
 </section>
 
@@ -26,5 +27,5 @@ import { links, site } from '../data/site';
   h2 { font-size: clamp(34px, 4.4vw, 54px); font-weight: 500; line-height: 1.1; letter-spacing: -0.04em; text-wrap: balance; }
   p { max-width: 34em; font-size: 18px; text-wrap: pretty; }
   p a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
-  .button { display: inline-flex; align-items: center; min-height: 56px; margin-top: 8px; padding: 0 28px; border-radius: 999px; background: var(--dark-green); color: var(--white); font-weight: 600; text-decoration: none; }
+  .action { margin-top: 8px; }
 </style>

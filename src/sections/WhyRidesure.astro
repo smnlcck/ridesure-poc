@@ -1,4 +1,5 @@
 ---
+import Button from '../components/Button.astro';
 // A table that compares Ridesure with the alternatives.
 import { links } from '../data/site';
 
@@ -80,10 +81,7 @@ const rows = [
       }
     </tbody>
   </table>
-  <a class="more" href={links.taxi}>
-    See our taxi cover
-    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12 M9 3l5 5-5 5" /></svg>
-  </a>
+  <div class="more"><Button href={links.taxi}>See our taxi cover</Button></div>
 </section>
 
 <style>
@@ -117,18 +115,7 @@ const rows = [
   svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   .ours svg { color: var(--green); }
 
-  .more {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 44px;
-    margin-top: 28px;
-    color: var(--green);
-    font-weight: 500;
-    text-decoration: none;
-  }
-  .more svg { transition: translate 0.2s; }
-  .more:hover svg { translate: 4px 0; }
+  .more { margin-top: clamp(32px, 3.4vw, 48px); }
 
   /* On phones each row becomes a small group: its label, then both sides. */
   @media (max-width: 759px) {
@@ -139,6 +126,6 @@ const rows = [
     tbody th span { display: inline-block; padding: 6px 14px; border-radius: 999px; background: #dcf3e2; color: var(--green); font-size: 16px; }
     .ours { background: none; }
     .who { display: block; margin-bottom: 6px; font-weight: 500; }
-    .more { margin-top: 0; }
+    .more { margin-top: 4px; }
   }
 </style>
