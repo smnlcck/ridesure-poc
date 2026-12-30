@@ -1,72 +1,140 @@
 ---
-import { site } from '../data/site';
+// A table that compares Ridesure with the alternatives.
+import { links } from '../data/site';
 
-const reasons = [
+const columns = { ridesure: 'With Ridesure', other: 'Other options' };
+
+// The "ridesure" side comes from Ridesure's current site. The "other" side is draft wording:
+// Ridesure needs to confirm that each line is fair and can be backed up before launch.
+const rows = [
   {
-    title: 'Trusted expertise',
-    text: 'A specialist broker for taxi and delivery drivers, and part of NFP, an Aon company.',
-    icon: '<circle cx="12" cy="9" r="5"/><path d="M2 26c0-7 4-10 10-10 3 0 5 .7 7 2.3V26Z"/><path d="M24 12l5 2v4c0 4-2 6-5 7-3-1-5-3-5-7v-4Z"/>',
+    label: 'Expertise',
+    ridesure: 'Taxi and delivery driver specialists',
+    other: 'May not specialise in driving for work',
   },
   {
-    title: 'Flexible policy lengths',
-    text: 'Take out cover for 30 days at a time, or for the full year.',
-    icon: '<path d="M5 6h3V3h3v3h10V3h3v3h3v6H5Z M5 14h22v13H5Z M9 18v5h5v-5Z"/>',
+    label: 'Policy length',
+    ridesure: '30 days at a time, or a full year',
+    other: 'May only offer annual cover',
   },
   {
-    title: 'Cover that fits your work',
-    text: 'Delivery drivers can cover personal trips and paid work on one policy.',
-    icon: '<path d="M6 3h14l6 6v20H6Z M10 13v3h12v-3Z M10 19v3h8v-3Z"/>',
+    label: 'Delivery work',
+    ridesure: 'Paid and personal trips on one policy',
+    other: 'May need separate policies',
   },
   {
-    title: 'Help with claims',
-    text: `Report an accident or a claim by phone on ${site.claimsPhone}.`,
-    icon: '<path d="M3 5h26v17H16l-7 6v-6H3Z M8 10v3h16v-3Z M8 15v3h10v-3Z"/>',
+    label: 'Quotes',
+    ridesure: 'Prepared by our own staff',
+    other: 'May be fully automated',
   },
   {
-    title: 'Customer support',
-    text: `Speak to our team on ${site.phone}, ${site.hours}.`,
-    icon: '<path d="M7 3l6 1 1.5 7-4 3c1.5 3.5 4 6 7.5 7.5l3-4 7 1.5 1 6c0 2-1.5 3-3.5 3C13 29 3 19 3 6.5 3 4.5 5 3 7 3Z"/>',
-  },
-  {
-    title: 'Quotes prepared for you',
-    text: 'Our staff look at your details and prepare each quote themselves.',
-    icon: '<path d="M4 7h24v18H4Z M7 10v3h6v-3Z M7 16v2h18v-2Z M7 20v2h12v-2Z"/>',
+    label: 'Claims and support',
+    ridesure: 'Claims line and a team in Malahide',
+    other: 'May be a general call centre',
   },
 ];
 ---
 
-<section id="why" class="wrap section stack">
-  <h2 class="heading">Why should you choose Ridesure?</h2>
-  <div class="grid">
-    {
-      reasons.map((reason) => (
-        <div class="card">
-          <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" set:html={reason.icon} />
-          <div class="copy">
-            <h3>{reason.title}</h3>
-            <p>{reason.text}</p>
-          </div>
-        </div>
-      ))
-    }
-  </div>
+<section id="why" class="wrap section why">
+  <h2 class="heading" id="why-title">Why should you choose Ridesure?</h2>
+  <table role="table" aria-labelledby="why-title">
+    <thead role="rowgroup">
+      <tr role="row">
+        <td role="cell"></td>
+        <th class="ours" role="columnheader" scope="col"><span>{columns.ridesure}</span></th>
+        <th class="other" role="columnheader" scope="col"><span>{columns.other}</span></th>
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      {
+        rows.map((row) => (
+          <tr role="row">
+            <th role="rowheader" scope="row"><span>{row.label}</span></th>
+            <td class="ours" role="cell">
+              <span class="who" aria-hidden="true">{columns.ridesure}</span>
+              <span class="value">
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9.25" />
+                  <path d="m8 12.3 2.8 2.7 5.2-5.6" />
+                </svg>
+                {row.ridesure}
+              </span>
+            </td>
+            <td class="other" role="cell">
+              <span class="who" aria-hidden="true">{columns.other}</span>
+              <span class="value">
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9.25" />
+                  <path d="m9 9 6 6 M15 9l-6 6" />
+                </svg>
+                {row.other}
+              </span>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <a class="more" href={links.taxi}>
+    See our taxi cover
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12 M9 3l5 5-5 5" /></svg>
+  </a>
 </section>
 
 <style>
-  .grid {
+  .heading { max-width: 11em; }
+  table, thead, tbody { display: block; }
+  table { margin-top: clamp(28px, 3.4vw, 48px); }
+  tr { display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 31fr) minmax(0, 29fr); }
+  th, td { padding: 0; font-weight: inherit; text-align: left; }
+  tbody tr + tr { border-top: 1px solid var(--border); }
+
+  /* Ridesure's column is one tinted panel from top to bottom. */
+  .ours { background: var(--pale); }
+  thead .ours { padding: 12px 12px 8px; border-radius: 16px 16px 0 0; }
+  tbody tr:last-child .ours { border-radius: 0 0 16px 16px; }
+  thead th span {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
-    gap: clamp(12px, 1.7vw, 24px);
+    place-items: center;
+    min-height: 64px;
+    font-size: clamp(19px, 1.7vw, 24px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-align: center;
   }
-  .card { display: flex; flex-direction: column; gap: 46px; padding: 30px; border: 1px solid var(--border); border-radius: 12px; }
-  svg { flex: none; fill: var(--dark-green); fill-rule: evenodd; }
-  .copy { display: flex; flex-direction: column; gap: 12px; }
-  h3 { color: var(--green); font-size: 24px; font-weight: 500; line-height: 1.2; letter-spacing: -0.03em; }
-  p { color: var(--muted); line-height: 1.6; }
-  @media (max-width: 699px) {
-    .card { flex-direction: row; gap: 16px; padding: 20px; }
-    .copy { gap: 6px; }
-    h3 { font-size: 20px; }
-    p { line-height: 1.5; }
+  thead .ours span { border-radius: 8px; background: var(--green); color: var(--white); }
+  thead .other { padding-top: 12px; }
+
+  tbody th { padding: 30px 24px 30px 0; font-size: 18px; font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; }
+  tbody td { padding: 30px 16px 30px 24px; line-height: 1.5; }
+  tbody .other { padding: 30px 0 30px clamp(20px, 2.5vw, 36px); color: var(--muted); }
+  .value { display: flex; gap: 10px; }
+  .who { display: none; }
+  svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .ours svg { color: var(--green); }
+
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    margin-top: 28px;
+    color: var(--green);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .more svg { transition: translate 0.2s; }
+  .more:hover svg { translate: 4px 0; }
+
+  /* On phones each row becomes a small group: its label, then both sides. */
+  @media (max-width: 759px) {
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tr { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 28px; }
+    tbody tr:first-child { padding-top: 0; }
+    tbody th, tbody td, tbody .other { padding: 0; }
+    tbody th span { display: inline-block; padding: 6px 14px; border-radius: 999px; background: #dcf3e2; color: var(--green); font-size: 16px; }
+    .ours { background: none; }
+    .who { display: block; margin-bottom: 6px; font-weight: 500; }
+    .more { margin-top: 0; }
   }
 </style>
