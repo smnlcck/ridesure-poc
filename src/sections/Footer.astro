@@ -1,4 +1,5 @@
 ---
+import BackToTop from '../components/BackToTop.astro';
 import { footerNav, links, site } from '../data/site';
 ---
 
@@ -27,11 +28,12 @@ import { footerNav, links, site } from '../data/site';
     <div class="wordmark giant" aria-hidden="true">Ridesure</div>
     <p class="legal">© {new Date().getFullYear()} Ridesure. {site.legal}</p>
   </div>
+  <BackToTop />
 </footer>
 
 <style>
-  footer { border-radius: 24px 24px 0 0; background: var(--green); color: var(--white); }
-  .inner { display: flex; flex-direction: column; gap: 32px; padding-block: 48px 40px; }
+  footer { position: relative; border-radius: 24px 24px 0 0; background: var(--green); color: var(--white); }
+  .inner { display: flex; flex-direction: column; gap: 32px; padding-block: 48px 96px; }
   .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 32px 24px; }
   .about { grid-column: span 2; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
   .about p { max-width: 19em; line-height: 1.6; }
