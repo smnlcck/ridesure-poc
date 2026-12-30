@@ -123,7 +123,8 @@ const testimonials = [
   /* The scroll effect. The script below sets --cut-top, --cut-bottom,
      --photo-y and --card-y as the page scrolls. */
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-    .testimonials { height: calc(var(--count) * 100svh + 40svh); }
+    /* --step is how far the page scrolls from one testimonial to the next. Longer is slower. */
+    .testimonials { --step: 150svh; height: calc(100svh + (var(--count) - 0.6) * var(--step)); }
     .frame {
       position: sticky;
       top: var(--edge);
@@ -155,9 +156,9 @@ const testimonials = [
     }));
     const last = items.length - 1;
 
-    const HOLD = 0.25; // share of each step where the photo stays still before and after a wipe
+    const HOLD = 0.2; // share of each step where the photo stays still before and after a wipe
     const DRIFT = 28; // how far a card keeps moving, in pixels, while its photo is still
-    const FOLLOW = 0.16; // how quickly the motion catches up with the scroll (1 = instantly)
+    const FOLLOW = 170; // how softly the motion catches up with the scroll, in milliseconds
 
     const clamp = (n: number, min = 0, max = 1) => Math.min(max, Math.max(min, n));
     const ease = (n: number) => n * n * (3 - 2 * n);
@@ -166,6 +167,7 @@ const testimonials = [
 
     let shown: number | null = null;
     let request = 0;
+    let before = 0;
 
     // "position" runs from 0 (first testimonial) to "last" (final testimonial).
     // It is below 0 while the section scrolls in, and above "last" while it scrolls out.
@@ -184,7 +186,7 @@ const testimonials = [
         const travel = (height + card.offsetHeight) / 2;
         const drift = clamp(position - i, -1, 1) * -DRIFT;
         // The first card also rises into place as the section arrives.
-        const entrance = i === 0 ? ease(clamp((-position - 0.2) / 1.2)) * height * 0.6 : 0;
+        const entrance = i === 0 ? ease(clamp((-position - 0.2) / 0.8)) * height * 0.6 : 0;
         const cardY = (1 - arrived) * travel * 1.3 - left * travel * 1.1 + drift + entrance;
 
         el.style.setProperty('--cut-top', `${(1 - arrived) * (height + gap)}px`);
@@ -194,16 +196,20 @@ const testimonials = [
       });
     }
 
-    function tick() {
+    function tick(now: number) {
       request = 0;
+      const share = 1 - Math.exp(-Math.min(now - before, 50) / FOLLOW);
+      before = now;
       const goal = target();
       const from = shown ?? goal;
-      shown = Math.abs(goal - from) < 0.0005 ? goal : from + (goal - from) * FOLLOW;
+      shown = Math.abs(goal - from) < 0.0005 ? goal : from + (goal - from) * share;
       draw(shown);
       if (shown !== goal) request = requestAnimationFrame(tick);
     }
     function update() {
-      if (motion.matches && !request) request = requestAnimationFrame(tick);
+      if (!motion.matches || request) return;
+      before = performance.now() - 16;
+      request = requestAnimationFrame(tick);
     }
 
     // Only follow the scroll while the section is close to the screen.
