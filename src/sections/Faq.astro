@@ -37,7 +37,7 @@ const {
 } = Astro.props;
 ---
 
-<section id="faq" class="faq">
+<section id="faq" class="wrap faq">
   <div class="intro">
     <h2 class="heading">{title}</h2>
     <p class="lead">{lead}</p>
@@ -47,13 +47,8 @@ const {
       questions.map((item, i) => (
         <details name="faq" open={i === 0}>
           <summary>
-            <span class="number">{String(i + 1).padStart(2, '0')}.</span>
             <span class="question">{item.q}</span>
-            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="9.5" />
-              <path d="M8 12h8" />
-              <path class="plus" d="M12 8v8" />
-            </svg>
+            <span class="icon" aria-hidden="true" />
           </summary>
           <p>{item.a}</p>
         </details>
@@ -63,31 +58,70 @@ const {
 </section>
 
 <style>
+  /* Title on the left and questions on the right; one above the other on small screens. */
   .faq {
-    display: flex;
-    flex-direction: column;
-    gap: 48px;
-    max-width: 868px;
-    margin-inline: auto;
-    padding: var(--section-y) var(--gutter) clamp(56px, 7vw, 100px);
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    gap: 32px clamp(40px, 9vw, 130px);
+    align-items: start;
+    padding-block: var(--section-y) clamp(64px, 8.3vw, 120px);
   }
-  .intro { display: flex; flex-direction: column; gap: 14px; text-align: center; }
-  .list { display: flex; flex-direction: column; gap: 20px; }
-  details { border: 1px solid var(--border); border-radius: 12px; }
+  .intro { display: flex; flex-direction: column; gap: 16px; }
+  .list { border-bottom: 1px solid var(--border); }
+  details { border-top: 1px solid var(--border); }
   summary {
     display: flex;
     align-items: center;
-    gap: 18px;
-    min-height: 76px;
-    padding: 16px clamp(16px, 2vw, 26px);
-    border-radius: 12px;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 64px;
+    padding-block: 16px;
     cursor: pointer;
     list-style: none;
   }
   summary::-webkit-details-marker { display: none; }
-  .number { color: var(--muted); font-size: 17px; font-variant-numeric: tabular-nums; }
-  .question { flex: 1; font-size: 18px; font-weight: 500; line-height: 1.35; }
-  svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
-  details[open] .plus { display: none; }
-  details p { padding: 0 clamp(16px, 7vw, 70px) 24px clamp(16px, 5vw, 68px); color: var(--muted); line-height: 1.6; }
+  .question { font-size: 18px; font-weight: 500; line-height: 1.4; letter-spacing: -0.01em; }
+  details p { padding: 0 48px 24px 0; color: var(--muted); line-height: 1.6; text-wrap: pretty; }
+
+  /* A filled circle with a plus, which becomes an outlined circle with a minus. */
+  .icon {
+    position: relative;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--green);
+    border-radius: 50%;
+    background: var(--green);
+    color: var(--white);
+    transition: background-color 0.4s, color 0.4s;
+  }
+  .icon::before, .icon::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 10px;
+    height: 1.5px;
+    margin: auto;
+    background: currentColor;
+    transition: rotate 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .icon::after { rotate: 90deg; }
+  details[open] .icon { background: transparent; color: var(--green); }
+  details[open] .icon::after { rotate: 0deg; }
+
+  /* Answers slide open and closed in browsers that support it. */
+  @media (prefers-reduced-motion: no-preference) {
+    details { interpolate-size: allow-keywords; }
+    details::details-content {
+      height: 0;
+      overflow: clip;
+      opacity: 0;
+      transition: height 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s, content-visibility 0.4s allow-discrete;
+    }
+    details[open]::details-content { height: auto; opacity: 1; }
+  }
+
+  @media (max-width: 899px) {
+    .faq { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>
