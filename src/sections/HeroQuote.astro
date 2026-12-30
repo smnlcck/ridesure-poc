@@ -3,7 +3,7 @@
 // To use it as the main hero, move <HeroQuote /> to the top of src/pages/index.astro,
 // remove <Hero /> and set heading="h1".
 import ShimmerText from '../components/ShimmerText.astro';
-import { links, site } from '../data/site';
+import { links } from '../data/site';
 
 interface Props {
   heading?: 'h1' | 'h2';
@@ -42,10 +42,6 @@ const questions = [
     <p class="lead">
       Cover for taxi and food delivery drivers across Ireland. Send us your details and our team will prepare your quote.
     </p>
-    <div class="links">
-      <a href={site.phoneHref}>Call {site.phone}</a>
-      <a href={links.claims}>Make a claim</a>
-    </div>
   </div>
 
   <form class="box" aria-labelledby="quote-starter-title">
@@ -88,15 +84,6 @@ const questions = [
     text-wrap: balance;
   }
   .copy .lead { max-width: 30em; }
-  .links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
-  .links a {
-    color: inherit;
-    font-size: 17px;
-    font-weight: 600;
-    line-height: 44px;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 5px;
-  }
 
   .box {
     display: flex;
