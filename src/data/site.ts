@@ -15,14 +15,15 @@ export const site = {
 // The homepage address, including the folder that GitHub Pages adds.
 export const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
-// Only the homepage exists so far, so these point to its sections.
-// Swap each one for the real page address (e.g. `${home}taxi-insurance`) once it is built.
+// Links to pages that don't exist yet point to a section of the homepage or the taxi page.
+// Swap each one for the real page address (like "taxi" below) once it is built.
 export const links = {
   home,
   quote: `${home}#quote`,
-  taxi: `${home}#compare`,
+  taxi: `${home}taxi-insurance/`,
   taxiQuote: `${home}#quote`,
-  delivery: `${home}#compare`,
+  // The comparison table on the taxi page is where delivery cover is shown for now.
+  delivery: `${home}taxi-insurance/#compare`,
   deliveryQuote: `${home}#quote`,
   claims: `${home}#faq`,
   about: `${home}#support`,

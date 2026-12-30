@@ -1,6 +1,6 @@
 # Ridesure website
 
-Proof of concept for the new Ridesure website. This is homepage Draft 2, based on the Framer design.
+Proof of concept for the new Ridesure website. The homepage is Draft 2, based on the Framer design.
 
 ## Run it on your computer
 
@@ -17,7 +17,8 @@ Then open http://localhost:4321/ridesure-poc. `npm run build` makes the finished
 
 | To change | Edit |
 | --- | --- |
-| Which sections show, and their order | `src/pages/index.astro` |
+| Which homepage sections show, and their order | `src/pages/index.astro` |
+| The same for the Taxi Insurance page | `src/pages/taxi-insurance.astro` |
 | The wording or layout of one section | its file in `src/sections/` |
 | Brand colours | the top of `src/styles/global.css` |
 | Phone, email, address, legal text, menus and links | `src/data/site.ts` |
@@ -31,7 +32,7 @@ Every push to `main` updates the GitHub Pages site, using `.github/workflows/pag
 
 ## Still to do
 
-- **Pages:** only the homepage exists. Links to other pages point to homepage sections until those pages are built (`links` in `src/data/site.ts`).
+- **Pages:** only the homepage and the Taxi Insurance page exist. Links to other pages point to sections of these until those pages are built (`links` in `src/data/site.ts`).
 - **Placeholders:** the three testimonials (`src/sections/Testimonials.astro`) and the three articles are sample content.
 - **Cover to confirm with Ridesure:** the "Ask us" boxes in `src/sections/ComparePlans.astro`.
 - **Legal wording:** Ridesure needs to approve the insurer statement in the footer.
