@@ -4,9 +4,8 @@
 import Base from '../layouts/Base.astro';
 import Header from '../sections/Header.astro';
 import TaxiHero from '../sections/TaxiHero.astro';
-import ComparePlans from '../sections/ComparePlans.astro';
+import CoverTable from '../sections/CoverTable.astro';
 import TaxiEligibility from '../sections/TaxiEligibility.astro';
-import TaxiOptions from '../sections/TaxiOptions.astro';
 import Faq from '../sections/Faq.astro';
 import TaxiQuote from '../sections/TaxiQuote.astro';
 import Footer from '../sections/Footer.astro';
@@ -39,9 +38,8 @@ const questions = [
   <Header />
   <main>
     <TaxiHero />
-    <ComparePlans />
+    <CoverTable title="What’s covered" lead="Our taxi cover is comprehensive. Your policy documents show the exact terms." plans={['taxi']} />
     <TaxiEligibility />
-    <TaxiOptions />
     <Faq title="Taxi insurance questions" lead="Straight answers about cover, quotes and claims." questions={questions} />
     <TaxiQuote />
   </main>

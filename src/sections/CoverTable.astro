@@ -1,48 +1,38 @@
 ---
-const plans = [
-  { name: 'Taxi', cover: 'Comprehensive', highlight: true },
-  { name: 'Delivery car', cover: 'Comprehensive', highlight: true },
-  { name: 'Delivery scooter or motorbike', cover: 'Third party only, to 125cc', highlight: false },
-];
+// A table of what one or more policies cover. The content is in src/data/cover.ts.
+import { coverRows, plans as allPlans, type Plan } from '../data/cover';
 
-// One value per plan, in the order above.
-// "Ask us" marks cover that Ridesure still has to confirm.
-const YES = 'Included';
-const NO = 'Not included';
-const ASK = 'Ask us';
-const rows = [
-  { label: 'Damage to other vehicles or property (up to €5m)', values: [YES, YES, YES] },
-  { label: 'Your legal liability for injuring other people (unlimited)', values: [YES, YES, YES] },
-  { label: 'Public liability cover (up to €5m)', values: [YES, ASK, ASK] },
-  { label: 'Loss, damage or theft of your vehicle', values: [YES, ASK, NO] },
-  { label: 'Windscreen cover (excess applies)', values: [YES, YES, NO] },
-  { label: 'Audio, communication and sat-nav equipment (excess applies)', values: [YES, ASK, NO] },
-];
+interface Props {
+  title: string;
+  lead: string;
+  plans: Plan[];
+}
+const { title, lead, plans } = Astro.props;
 ---
 
-<section id="compare" class="wrap section compare">
+<section id="cover" class="wrap section cover">
   <div class="intro">
-    <h2 class="heading">Compare plans</h2>
-    <p class="lead">Flexible insurance cover, built for the way you work.</p>
+    <h2 class="heading">{title}</h2>
+    <p class="lead">{lead}</p>
   </div>
-  <div class="table" role="table" aria-label="Compare plans">
+  <div class:list={['table', { single: plans.length === 1 }]} style={`--plans: ${plans.length}`} role="table" aria-label={title}>
     <div class="row head" role="row">
       <span class="label" role="columnheader"><span class="sr-only">Cover</span></span>
       {
         plans.map((plan) => (
-          <span class:list={['cell', { highlight: plan.highlight }]} role="columnheader">
-            <strong>{plan.name}</strong>
-            <small>{plan.cover}</small>
+          <span class:list={['cell', { highlight: allPlans[plan].highlight }]} role="columnheader">
+            <strong>{allPlans[plan].name}</strong>
+            <small>{allPlans[plan].cover}</small>
           </span>
         ))
       }
     </div>
     {
-      rows.map((row) => (
+      coverRows.map((row) => (
         <div class="row" role="row">
           <span class="label" role="rowheader">{row.label}</span>
-          {row.values.map((value, i) => (
-            <span class:list={['cell', { highlight: plans[i].highlight }]} role="cell">{value}</span>
+          {plans.map((plan) => (
+            <span class:list={['cell', { highlight: allPlans[plan].highlight }]} role="cell">{row[plan]}</span>
           ))}
         </div>
       ))
@@ -51,10 +41,10 @@ const rows = [
 </section>
 
 <style>
-  .compare { display: flex; flex-direction: column; gap: 36px; }
+  .cover { display: flex; flex-direction: column; gap: 36px; }
   .intro { display: flex; flex-direction: column; gap: 14px; }
   .table { overflow: hidden; border: 1px solid var(--table-line); border-radius: 24px; }
-  .row { display: grid; grid-template-columns: 37fr repeat(3, 21fr); }
+  .row { display: grid; grid-template-columns: 37fr repeat(var(--plans), 21fr); }
   .row + .row { border-top: 1px solid var(--table-line); }
   .label { display: flex; align-items: center; padding: 12px 20px; line-height: 1.35; }
   .cell {
@@ -78,9 +68,9 @@ const rows = [
   .head strong { font-size: clamp(14px, 1.4vw, 18px); font-weight: 600; line-height: 1.25; }
   .head small { color: var(--muted); font-size: clamp(12px, 1.1vw, 14px); font-weight: 400; line-height: 1.35; }
 
-  /* On phones the row label sits above its three values. */
+  /* On phones the row label sits above its values. */
   @media (max-width: 759px) {
-    .row { grid-template-columns: repeat(3, 1fr); }
+    .row { grid-template-columns: repeat(var(--plans), 1fr); }
     .label { grid-column: 1 / -1; padding: 14px 14px 10px; border-bottom: 1px solid var(--table-line); background: var(--white); font-size: 15px; font-weight: 500; }
     .head .label { height: 0; padding: 0; border: 0; }
     .cell { font-size: 14px; }
@@ -88,5 +78,11 @@ const rows = [
     .head .cell { padding: 14px 6px; }
     .row:nth-child(n) .highlight { background: #ddefe4; }
     .row.head .cell.highlight { background: #cfe6d8; }
+
+    /* With one policy there is room for the value beside the label. */
+    .single .row { grid-template-columns: 1fr 124px; }
+    .single .label { grid-column: auto; border-bottom: 0; background: none; font-weight: 400; }
+    .single .head .label { height: auto; }
+    .single .cell:nth-child(2) { border-left: 1px solid var(--table-line); }
   }
 </style>
