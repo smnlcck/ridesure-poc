@@ -1,58 +1,243 @@
 ---
+// A row of news previews. On larger screens the row stays pinned and moves sideways
+// as the page scrolls. On phones, and with reduced motion, it is swiped instead.
 import { Image } from 'astro:assets';
+import Button from '../components/Button.astro';
+import driver from '../assets/driver.jpg';
 import taxi from '../assets/taxi.jpg';
 import delivery from '../assets/delivery.jpg';
 import form from '../assets/form.jpg';
+import team from '../assets/team.jpg';
 import { links } from '../data/site';
 
 // Placeholder articles. "focus" is the part of the photo to keep in view.
+// Remove "example: true" from each one you replace with a real article.
 const articles = [
-  { image: taxi, focus: '62% 50%', title: 'What to have ready for your taxi insurance quote' },
-  { image: delivery, focus: '85% 45%', title: 'Why delivery work needs hire and reward cover' },
-  { image: form, focus: '50% 60%', title: 'What to do after an accident while you’re working' },
+  {
+    example: true,
+    image: taxi,
+    focus: '62% 50%',
+    date: '2026-12-14',
+    title: 'What to have ready for your taxi quote',
+    text: 'The details to gather before you start, so our team can prepare your quote.',
+    href: links.news,
+  },
+  {
+    example: true,
+    image: delivery,
+    focus: '85% 45%',
+    date: '2026-11-30',
+    title: 'Why delivery work needs its own cover',
+    text: 'How delivering food for payment differs from everyday driving.',
+    href: links.news,
+  },
+  {
+    example: true,
+    image: form,
+    focus: '50% 60%',
+    date: '2026-11-16',
+    title: 'What to do after an accident at work',
+    text: 'The first steps to take, and the details to note down for your claim.',
+    href: links.news,
+  },
+  {
+    example: true,
+    image: team,
+    focus: '50% 40%',
+    date: '2026-11-02',
+    title: 'Annual or 30 day cover?',
+    text: 'Questions to ask yourself when choosing a policy term.',
+    href: links.news,
+  },
+  {
+    example: true,
+    image: driver,
+    focus: '88% 50%',
+    date: '2026-10-19',
+    title: 'Getting ready for your renewal',
+    text: 'What to check and update before your policy ends.',
+    href: links.news,
+  },
 ];
+const formatDate = (date: string) =>
+  new Date(date).toLocaleDateString('en-IE', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 ---
 
-<section id="news" class="wrap section stack">
-  <h2 class="heading">Insights &amp; Updates</h2>
-  <div class="grid">
-    {
-      articles.map((article) => (
-        <article>
-          <Image class="photo" src={article.image} alt="" widths={[450, 900]} sizes="(max-width: 699px) 220px, 600px" style={`object-position: ${article.focus}`} />
-          <div class="copy">
-            <p>Example article</p>
-            <h3>{article.title}</h3>
-            <a href={links.news} aria-label={`Read more: ${article.title}`}>
-              Read more
-              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M2 8h12 M9 3l5 5-5 5" />
-              </svg>
-            </a>
-          </div>
-        </article>
-      ))
-    }
+<section id="news" class="news">
+  <div class="wrap"><h2 class="heading">Insights &amp; Updates</h2></div>
+  <div class="scroller" style={`--count: ${articles.length}`}>
+    <div class="stage">
+      <ul class="track" role="list" aria-label="Latest articles">
+        {
+          articles.map((article) => (
+            <li>
+              <a class="card" href={article.href}>
+                <Image
+                  class="photo"
+                  src={article.image}
+                  alt=""
+                  widths={[500, 900, 1400]}
+                  sizes="(max-width: 759px) 130vw, 1000px"
+                  style={`object-position: ${article.focus}`}
+                />
+                <div class="copy">
+                  <p class="date">
+                    {article.example && 'Example article · '}
+                    <time datetime={article.date}>{formatDate(article.date)}</time>
+                  </p>
+                  <h3>{article.title}</h3>
+                  <p class="text">{article.text}</p>
+                </div>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="wrap more"><Button href={links.news}>More articles</Button></div>
+    </div>
   </div>
 </section>
 
 <style>
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
-    gap: clamp(24px, 2.8vw, 40px) 24px;
+  .news {
+    --gap: 24px;
+    --card: 85vw;
+    /* Lines the first card up with the page's content. */
+    --edge: calc(max(0px, (100vw - 1288px) / 2) + var(--gutter));
+    padding-block: var(--section-y);
+    overflow-x: clip;
   }
-  article { display: grid; gap: 20px 16px; align-content: start; align-items: start; }
-  .photo { width: 100%; height: auto; aspect-ratio: 5 / 3; border-radius: 12px; object-fit: cover; }
-  .copy { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
-  p { color: var(--muted); font-size: 14px; line-height: 1.2; }
-  h3 { font-size: 24px; font-weight: 500; line-height: 1.3; letter-spacing: -0.03em; text-wrap: balance; }
-  a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--green); font-weight: 500; text-decoration: none; }
-  path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  @media (max-width: 699px) {
-    article { grid-template-columns: 128px minmax(0, 1fr); }
-    .photo { aspect-ratio: 1; }
-    .copy { gap: 6px; }
-    h3 { font-size: 20px; }
+  .scroller { margin-top: clamp(32px, 4.2vw, 60px); }
+  .track {
+    display: flex;
+    gap: var(--gap);
+    padding: 0 var(--edge);
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--edge);
+    scrollbar-width: none;
+  }
+  .track::-webkit-scrollbar { display: none; }
+  li { flex: none; width: var(--card); scroll-snap-align: start; }
+
+  .card {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    aspect-ratio: 4 / 4.2;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 36px;
+    background: var(--dark-green);
+    color: var(--white);
+    text-decoration: none;
+  }
+  .card:hover { filter: none; }
+  .card:focus-visible { outline-offset: -8px; outline-color: var(--lime); box-shadow: none; }
+  .card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(rgb(10 31 21 / 0) 20%, rgb(10 31 21 / 0.55) 60%, rgb(10 31 21 / 0.9) 95%);
+  }
+  .photo {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .card:hover .photo { transform: scale(1.04); }
+  .copy { display: grid; gap: 8px; padding: 24px; }
+  .date { font-size: 12px; font-weight: 500; line-height: 1.4; }
+  h3 { font-size: 24px; font-weight: 500; line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance; }
+  .text { margin-top: 8px; font-size: 15px; font-weight: 500; line-height: 1.4; letter-spacing: -0.02em; text-wrap: pretty; }
+  .more { margin-top: 32px; }
+
+  @media (min-width: 760px) {
+    .news { --gap: 32px; --card: min((100vw - 96px) / 2, 672px); }
+    .card { aspect-ratio: 668 / 554; }
+    .copy { padding: clamp(28px, 2.8vw, 40px); }
+    h3 { font-size: clamp(28px, 2.65vw, 38px); }
+    .text { max-width: 440px; font-size: clamp(16px, 1.25vw, 18px); }
+  }
+
+  /* The sideways scroll. The script below sets --x as the page scrolls. */
+  @media (scripting: enabled) and (min-width: 760px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+    /* Cards shrink on short screens, so that a whole card and the button fit. */
+    .news { --card: min((100vw - 96px) / 2, 672px, (100svh - 200px) * 668 / 554); }
+    /* One pixel of page scroll moves the row by one pixel. */
+    .scroller {
+      --distance: calc(2 * var(--edge) + var(--count) * var(--card) + (var(--count) - 1) * var(--gap) - 100vw);
+      --stage: calc(var(--card) * 554 / 668 + 88px);
+      height: calc(var(--stage) + max(0px, var(--distance)));
+    }
+    .stage { position: sticky; top: calc((100svh - var(--stage)) / 2); height: var(--stage); }
+    .track { width: max-content; overflow: visible; transform: translateX(var(--x, 0)); will-change: transform; }
+    .card { transition: opacity 0.7s, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .card.waiting { opacity: 0; transform: translateY(24px); }
   }
 </style>
+
+<script>
+  const scroller = document.querySelector<HTMLElement>('.news .scroller');
+  const pinned = window.matchMedia(
+    '(scripting: enabled) and (min-width: 760px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)',
+  );
+
+  if (scroller) {
+    const stage = scroller.querySelector<HTMLElement>('.stage')!;
+    const track = scroller.querySelector<HTMLElement>('.track')!;
+    const cards = [...track.querySelectorAll<HTMLElement>('.card')];
+    const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
+
+    // How far the page scrolls while the row is pinned, and how far the row moves.
+    const pageDistance = () => scroller.offsetHeight - stage.offsetHeight;
+    const rowDistance = () => Math.max(0, track.offsetWidth - document.documentElement.clientWidth);
+    const pinTop = () => parseFloat(getComputedStyle(stage).top) || 0;
+
+    let request = 0;
+    function draw() {
+      request = 0;
+      if (!pinned.matches) return;
+      const progress = clamp((pinTop() - scroller!.getBoundingClientRect().top) / (pageDistance() || 1), 0, 1);
+      track.style.setProperty('--x', `${-progress * rowDistance()}px`);
+    }
+    function update() {
+      if (!request) request = requestAnimationFrame(draw);
+    }
+
+    // Tabbing to a card that is off screen scrolls the page until the card shows.
+    track.addEventListener('focusin', (event) => {
+      const card = event.target as HTMLElement;
+      if (!pinned.matches || !card.matches(':focus-visible')) return;
+      const item = card.closest('li')!;
+      const middle = item.offsetLeft + item.offsetWidth / 2 - document.documentElement.clientWidth / 2;
+      const progress = clamp(middle / (rowDistance() || 1), 0, 1);
+      const start = scroller.getBoundingClientRect().top + window.scrollY - pinTop();
+      window.scrollTo({ top: start + progress * pageDistance(), behavior: 'instant' });
+    });
+
+    // Cards fade in the first time they come into view.
+    const reveal = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.querySelector('.card')!.classList.remove('waiting');
+        reveal.unobserve(entry.target);
+      });
+    });
+    cards.forEach((card) => {
+      card.classList.add('waiting');
+      reveal.observe(card.closest('li')!);
+    });
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    pinned.addEventListener('change', update);
+    update();
+  }
+</script>
