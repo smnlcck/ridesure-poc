@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import aon from '../assets/aon.png';
 import driver from '../assets/driver.jpg';
 import taxi from '../assets/taxi.jpg';
-import delivery from '../assets/delivery.jpg';
+import delivery from '../assets/delivery-hero.jpg';
 
 // "focus" is the part of the photo to keep in view: [desktop, phone].
 const slides = [
@@ -27,8 +27,8 @@ const slides = [
   },
   {
     image: delivery,
-    focus: ['50% 42%', '84% 50%'],
-    light: true,
+    focus: ['50% 4%', '97% 50%'],
+    tinted: true,
     title: 'Food delivery driver insurance',
     points: [
       'Use your policy with any takeaway or delivery company',
@@ -46,7 +46,7 @@ const slides = [
       slides.map((slide, i) => {
         const Title = i === 0 ? 'h1' : 'h2';
         return (
-          <div class:list={['slide', { light: slide.light, active: i === 0 }]} aria-hidden={i === 0 ? 'false' : 'true'}>
+          <div class:list={['slide', { tinted: slide.tinted, active: i === 0 }]} aria-hidden={i === 0 ? 'false' : 'true'}>
             <Image
               class="photo"
               src={slide.image}
@@ -164,11 +164,10 @@ const slides = [
   .paused .play-icon { display: inline; }
 
   @media (min-width: 760px) {
-    .light { color: var(--dark-green); }
-    .light .content {
-      background: linear-gradient(90deg, rgb(255 255 255 / 0.82) 0%, rgb(255 255 255 / 0.55) 38%, rgb(255 255 255 / 0) 60%);
+    /* This photo already has a green fade, so it needs a lighter overlay. The fade ends just after the text. */
+    .tinted .content {
+      background: linear-gradient(90deg, rgb(16 59 40 / 0.76) 0%, rgb(16 59 40 / 0.68) min(560px, 72%), rgb(16 59 40 / 0) max(62%, 740px));
     }
-    .light .aon { filter: brightness(0); }
   }
   @media (max-width: 759px) {
     .hero { padding-inline: 12px; }
