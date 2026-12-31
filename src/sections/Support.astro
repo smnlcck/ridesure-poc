@@ -14,7 +14,7 @@ const needs = [
   'Your claims history',
 ];
 
-const sizes = '(max-width: 900px) 100vw, 600px';
+const sizes = '(max-width: 959px) 100vw, 600px';
 ---
 
 <section id="support" class="support">
@@ -30,6 +30,7 @@ const sizes = '(max-width: 900px) 100vw, 600px';
       </div>
     </div>
     <div class="row">
+      <Image class="photo" src={form} alt="A customer filling in a form with an adviser" widths={[450, 906]} sizes={sizes} />
       <div class="copy">
         <h2 class="heading">Get started fast with a few simple steps</h2>
         <div class="lead">
@@ -50,19 +51,23 @@ const sizes = '(max-width: 900px) 100vw, 600px';
         </div>
         <Button href={links.quote}>Submit your details online</Button>
       </div>
-      <Image class="photo" src={form} alt="A customer filling in a form with an adviser" widths={[450, 906]} sizes={sizes} />
     </div>
   </div>
 </section>
 
 <style>
   .support { padding-block: clamp(40px, 8.3vw, 120px); background: var(--sage); }
-  .rows { display: flex; flex-direction: column; gap: clamp(64px, 8.3vw, 120px); }
+  .rows { display: flex; flex-direction: column; gap: 104px; }
   .row {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
     gap: 32px clamp(40px, 7vw, 100px);
     align-items: center;
+  }
+  /* Side by side on wide screens, with the second photo on the right. Stacked below that, photo first. */
+  @media (min-width: 960px) {
+    .rows { gap: clamp(64px, 8.3vw, 120px); }
+    .row { grid-template-columns: 1fr 1fr; }
+    .row:nth-child(even) .photo { order: 1; }
   }
   .photo { width: 100%; height: auto; aspect-ratio: 1; border-radius: 16px; object-fit: cover; }
   .copy { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
