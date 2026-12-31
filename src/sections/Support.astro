@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Button from '../components/Button.astro';
 import adviser from '../assets/adviser.jpg';
-import form from '../assets/form.jpg';
+import onlineQuote from '../assets/online-quote.jpg';
 import { links } from '../data/site';
 
 const needs = [
@@ -30,7 +30,7 @@ const sizes = '(max-width: 959px) 100vw, 600px';
       </div>
     </div>
     <div class="row">
-      <Image class="photo" src={form} alt="A customer filling in a form with an adviser" widths={[450, 906]} sizes={sizes} />
+      <Image class="photo" src={onlineQuote} alt="A customer using a phone at a café table" widths={[800, 1344]} sizes="(max-width: 959px) 178vw, 1070px" style="object-position: 66% 50%" />
       <div class="copy">
         <h2 class="heading">Get started fast with a few simple steps</h2>
         <div class="lead">
