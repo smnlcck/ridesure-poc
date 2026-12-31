@@ -10,12 +10,13 @@ interface Props {
 const { title, lead, plans } = Astro.props;
 ---
 
-<section id="cover" class="wrap section cover">
+<section id="cover" class="on-dark band">
+  <div class="wrap section cover">
   <div class="intro">
     <h2 class="heading">{title}</h2>
     <p class="lead">{lead}</p>
   </div>
-  <div class:list={['table', { single: plans.length === 1 }]} style={`--plans: ${plans.length}`} role="table" aria-label={title}>
+  <div class:list={['table', 'on-light', { single: plans.length === 1 }]} style={`--plans: ${plans.length}`} role="table" aria-label={title}>
     <div class="row head" role="row">
       <span class="label" role="columnheader"><span class="sr-only">Cover</span></span>
       {
@@ -38,12 +39,14 @@ const { title, lead, plans } = Astro.props;
       ))
     }
   </div>
+  </div>
 </section>
 
 <style>
+  .band { background: var(--dark-green); }
   .cover { display: flex; flex-direction: column; gap: 36px; }
   .intro { display: flex; flex-direction: column; gap: 14px; }
-  .table { overflow: hidden; border: 1px solid var(--table-line); border-radius: 24px; }
+  .table { overflow: hidden; border-radius: 24px; background: var(--white); }
   .row { display: grid; grid-template-columns: 37fr repeat(var(--plans), 21fr); }
   .row + .row { border-top: 1px solid var(--table-line); }
   .label { display: flex; align-items: center; padding: 12px 20px; line-height: 1.35; }

@@ -3,8 +3,8 @@ import Button from '../components/Button.astro';
 import { links, site } from '../data/site';
 ---
 
-<section class="wrap quote">
-  <div class="box">
+<section class="quote">
+  <div class="wrap box">
     <h2>Ready for your taxi quote?</h2>
     <p>Send us your details and our team will prepare your quote. Questions first? Email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
     <div class="action"><Button href={links.taxiQuote} tone="dark">Get a taxi quote</Button></div>
@@ -12,15 +12,12 @@ import { links, site } from '../data/site';
 </section>
 
 <style>
-  .quote { padding-bottom: clamp(56px, 7vw, 100px); }
+  .quote { padding-block: clamp(40px, 6vw, 80px) clamp(72px, 8vw, 110px); background: var(--lime); }
   .box {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 20px;
-    padding: clamp(40px, 6vw, 80px) 20px;
-    border-radius: 32px;
-    background: var(--lime);
     color: var(--dark-green);
     text-align: center;
   }

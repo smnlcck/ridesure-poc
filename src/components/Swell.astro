@@ -2,40 +2,45 @@
 // A curved transition between two sections. As the page scrolls, the next section's
 // colour swells up in the middle, widens into a dome, then settles flat.
 // Put it between two sections of different colours:
-//   <Swell />                     white, rises over the end of the section above
-//   <Swell tone="green" spaced /> green, with its own space, so nothing above is covered
+//   <Swell from="white" to="green" />  has its own space, so nothing above is covered
+//   <Swell to="white" over />          rises over the end of the section above, such as a photo
+// "from" and "to" are the backgrounds of the sections above and below. If you change
+// a section's background, or the order of the sections, change these to match.
+type Colour = 'white' | 'pale' | 'mint' | 'lime' | 'green' | 'dark-green';
 interface Props {
-  tone?: 'white' | 'green' | 'pale';
-  spaced?: boolean;
+  from?: Colour;
+  to: Colour;
+  over?: boolean;
 }
-const { tone = 'white', spaced = false } = Astro.props;
+const { from = 'white', to, over = false } = Astro.props;
 ---
 
-<div class:list={['swell', { spaced }]} data-tone={tone} aria-hidden="true"><div class="shape"></div></div>
+<div class:list={['swell', { spaced: !over }]} style={`--from: var(--${from}); --to: var(--${to})`} aria-hidden="true"><div class="shape"></div></div>
 
 <style>
   /* Without motion or JavaScript there is no curve: the sections simply meet. */
   .swell { display: none; }
+  /* The curve replaces the footer's rounded corners. */
+  .swell + :global(footer) { border-radius: 0; }
 
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
     /* Shorter on low screens, so the curve never reaches the testimonial card (450px tall, centred). */
     .swell { --rise: clamp(0px, 50svh - 245px, 24svh); position: relative; z-index: 2; display: block; pointer-events: none; }
-    .swell.spaced { --rise: clamp(110px, 20svh, 200px); height: var(--rise); margin-top: -56px; }
+    .swell.spaced { --rise: clamp(110px, 19svh, 180px); height: var(--rise); margin-top: -56px; background: var(--from); }
     .shape {
       position: absolute;
       inset: auto 0 -1px;
       height: calc(var(--rise) + 1px);
-      background: var(--white);
+      background: var(--to);
       clip-path: inset(100% 0 0);
     }
-    [data-tone='green'] .shape { background: var(--green); }
-    [data-tone='pale'] .shape { background: var(--pale); }
-    /* The curve replaces the footer's rounded corners. */
-    .swell + :global(footer) { border-radius: 0; }
+    /* Most sections have enough space of their own at the top for the curve to share. */
+    .spaced + :global(section:not(.testimonials)) { margin-top: -40px; }
 
     @media (max-width: 759px) {
       .swell { --rise: 16svh; }
       .swell.spaced { --rise: 110px; margin-top: -32px; }
+      .spaced + :global(section:not(.testimonials)) { margin-top: -20px; }
     }
   }
 </style>

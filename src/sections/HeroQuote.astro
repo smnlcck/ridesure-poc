@@ -72,8 +72,7 @@ const questions = [
     grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
     gap: 40px clamp(40px, 5vw, 72px);
     align-items: center;
-    /* With the next section's own top space, this leaves 80px between the two (64px on phones). */
-    padding-block: clamp(48px, 7vw, 100px) calc(clamp(64px, 8vw, 80px) - var(--section-y));
+    padding-block: clamp(48px, 7vw, 100px) clamp(64px, 8vw, 80px);
     color: var(--dark-green);
   }
   .copy { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
