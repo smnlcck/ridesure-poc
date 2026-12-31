@@ -32,6 +32,7 @@ export const links = {
   about: `${home}#support`,
   contact: `${home}#footer`,
   account: `${home}#top`,
+  payments: `${home}#top`,
   glossary: `${home}#top`,
   news: `${home}#news`,
   terms: `${home}#top`,
@@ -46,6 +47,7 @@ export const mainNav = [
   { label: 'About us', href: links.about },
   { label: 'Contact', href: links.contact },
   { label: 'My account', href: links.account },
+  { label: 'Payments', href: links.payments },
 ];
 
 export const footerNav = [
