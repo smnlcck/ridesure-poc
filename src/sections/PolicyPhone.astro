@@ -72,7 +72,10 @@ const cover = ['Damage to other vehicles', 'Fire and theft', 'Windscreen cover']
                   ))
                 }
                 <span class="button">Send my details</span>
-                <div class="sheet reveal"><b>Details sent</b><small>We’ll be in touch soon.</small></div>
+                <div class="sheet reveal">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" /><path d="m7 12.4 3.4 3.3 6.6-7" /></svg>
+                  <div><b>Details sent</b><small>We’ll be in touch soon.</small></div>
+                </div>
               </div>
 
               <div class="screen">
@@ -122,7 +125,10 @@ const cover = ['Damage to other vehicles', 'Fire and theft', 'Windscreen cover']
                   <div><dt>Card ending</dt><dd>0000</dd></div>
                 </dl>
                 <span class="button">Pay now</span>
-                <div class="sheet reveal"><b>Payment received</b><small>Your receipt is in your account.</small></div>
+                <div class="sheet reveal">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" /><path d="m7 12.4 3.4 3.3 6.6-7" /></svg>
+                  <div><b>Payment received</b><small>Your receipt is ready.</small></div>
+                </div>
               </div>
             </div>
           </div>
@@ -236,7 +242,13 @@ const cover = ['Damage to other vehicles', 'Fire and theft', 'Windscreen cover']
   .due strong { font-size: 2.8em; line-height: 1.15; }
 
   /* Slides up over the button once everything else has arrived. */
-  .sheet { position: absolute; inset: auto 0.9em 0.9em; padding: 1.2em 1.4em; border-radius: 1.4em; background: var(--dark-green); color: var(--white); }
+  .sheet { display: flex; align-items: center; gap: 0.9em; position: absolute; inset: auto 0.9em 0.9em; padding: 1.1em 1.1em; border-radius: 1.4em; background: var(--dark-green); color: var(--white); }
+  .sheet svg { width: 2.7em; height: 2.7em; stroke: var(--dark-green); stroke-width: 2.4; }
+  .sheet circle { fill: var(--lime); stroke: none; }
+  .sheet path { stroke-dasharray: 16; stroke-dashoffset: 16; }
+  /* The tick draws itself once the message has arrived. */
+  .sheet.on path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.4s 0.25s ease-out; }
+  @media (scripting: none) { .sheet path { stroke-dashoffset: 0; } }
 
   .progress { display: none; }
   .notes { display: none; }
