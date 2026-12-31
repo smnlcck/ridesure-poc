@@ -138,7 +138,8 @@ const testimonials = [
       position: sticky;
       top: var(--edge);
       display: block;
-      height: calc(100svh - 2 * var(--edge));
+      /* dvh, so that it still fills the screen, with the card centred, when a phone's address bar slides away. */
+      height: calc(100dvh - 2 * var(--edge));
       overflow: hidden;
       border-radius: var(--radius);
     }
