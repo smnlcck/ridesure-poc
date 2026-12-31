@@ -1,0 +1,336 @@
+---
+// "Manage your policy online": a phone that steps through four screens as the page scrolls.
+// Based on Simon's Scroll Phone component: https://smnlcck.github.io/scroll-phone/
+// The account it shows doesn't exist yet, and everything on the phone is example content.
+// The wording beside the phone is in "steps". The phone's own screens are further down.
+const steps = [
+  {
+    title: 'Submit information online',
+    text: 'Tell us about yourself, your vehicle and your cover. Our team will use your details to prepare your quote.',
+    note: { title: 'Details sent', text: 'Our team prepares your quote' },
+    pill: 'Taxi and delivery drivers',
+  },
+  {
+    title: 'Access policy documents online',
+    text: 'Your certificate, schedule and policy booklet are kept together, ready to download.',
+    note: { title: 'Policy documents', text: '4 documents' },
+    pill: 'All in one place',
+  },
+  {
+    title: 'Check your cover online',
+    text: 'See your policy, your vehicle and what you’re covered for whenever you need to.',
+    note: { title: 'Cover active', text: 'Comprehensive' },
+    pill: 'Annual or 30 day cover',
+  },
+  {
+    title: 'Make payments online',
+    text: 'See what’s due and when, then pay from your phone.',
+    note: { title: 'Payment received', text: 'Example payment' },
+    pill: 'Receipts saved to your account',
+  },
+];
+
+const details = [
+  { label: 'Full name', value: 'Your name' },
+  { label: 'Vehicle registration', value: '000-D-00000' },
+  { label: 'Policy term', value: 'Annual cover' },
+];
+const documents = ['Certificate of insurance', 'Policy schedule', 'Policy booklet', 'Terms of business'];
+const cover = ['Damage to other vehicles', 'Fire and theft', 'Windscreen cover'];
+---
+
+<section id="my-policy" class="policy" aria-labelledby="my-policy-title">
+  <div class="wrap head">
+    <h2 class="heading" id="my-policy-title">Manage your policy online</h2>
+    <p class="lead">
+      Send us your details for a quote. Once you’re covered, find your documents, check your cover and make payments in one place.
+    </p>
+  </div>
+
+  <div class="track">
+    <div class="stage">
+      <div class="wrap grid">
+        <ol class="steps" role="list">
+          {
+            steps.map((step, i) => (
+              <li class:list={['step', { active: i === 0 }]}>
+                <span class="number" aria-hidden="true">{`0${i + 1}`}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+
+        <div class="device">
+          <div class="phone" aria-hidden="true">
+            <div class="display">
+              <span class="island"></span>
+
+              <div class="screen active">
+                <div class="bar"><b>Your details</b><span class="example">Example</span></div>
+                <div class="chips"><span class="on">Taxi</span><span>Car</span><span>Scooter</span></div>
+                {
+                  details.map((detail) => (
+                    <div class="input"><small>{detail.label}</small><span class="reveal">{detail.value}</span></div>
+                  ))
+                }
+                <span class="button">Send my details</span>
+                <div class="sheet reveal"><b>Details sent</b><small>We’ll be in touch soon.</small></div>
+              </div>
+
+              <div class="screen">
+                <div class="bar"><b>Documents</b><span class="example">Example</span></div>
+                <ul class="documents">
+                  {
+                    documents.map((name) => (
+                      <li class="reveal">
+                        <svg class="file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6" /></svg>
+                        <span>{name}</span>
+                        <svg viewBox="0 0 24 24"><path d="M12 5v10M8 11.5l4 4 4-4M6 19h12" /></svg>
+                      </li>
+                    ))
+                  }
+                </ul>
+              </div>
+
+              <div class="screen">
+                <div class="bar"><b>Your cover</b><span class="example">Example</span></div>
+                <div class="panel">
+                  <small>Taxi insurance</small>
+                  <strong>Comprehensive</strong>
+                  <div class="life"><span></span></div>
+                  <div class="split"><span>000-D-00000</span><span>Active</span></div>
+                </div>
+                <ul class="ticks">
+                  {
+                    cover.map((item) => (
+                      <li class="reveal">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25" /><path d="m8 12.3 2.8 2.7 5.2-5.6" /></svg>
+                        {item}
+                      </li>
+                    ))
+                  }
+                </ul>
+              </div>
+
+              <div class="screen">
+                <div class="bar"><b>Payments</b><span class="example">Example</span></div>
+                <div class="panel due">
+                  <small>Next payment</small>
+                  <strong>€000.00</strong>
+                  <small>Due 00/00/0000</small>
+                </div>
+                <dl class="reveal">
+                  <div><dt>Policy</dt><dd>RS-000000</dd></div>
+                  <div><dt>Card ending</dt><dd>0000</dd></div>
+                </dl>
+                <span class="button">Pay now</span>
+                <div class="sheet reveal"><b>Payment received</b><small>Your receipt is in your account.</small></div>
+              </div>
+            </div>
+          </div>
+          <div class="progress" role="group" aria-label="Jump to a step">
+            {steps.map((step, i) => <button type="button" aria-label={`Step ${i + 1}: ${step.title}`} />)}
+          </div>
+        </div>
+
+        <div class="notes" aria-hidden="true">
+          {
+            steps.map((step, i) => (
+              <div class:list={['note', { active: i === 0 }]}>
+                <div class="card"><b>{step.note.title}</b><small>{step.note.text}</small></div>
+                <span class="pill">{step.pill}</span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .policy { padding-top: var(--section-y); background: var(--white); }
+  .head { display: grid; gap: 20px; }
+  .head .lead { max-width: 30em; }
+
+  .stage { display: flex; align-items: center; padding-block: 40px; }
+  .grid { display: grid; justify-items: center; gap: 22px; width: 100%; }
+
+  /* The words beside the phone. Without JavaScript they are a plain list. */
+  .steps { display: grid; gap: 24px; width: 100%; margin: 0; padding: 0; list-style: none; }
+  .number { display: flex; align-items: center; gap: 12px; color: var(--green); font-size: 14px; font-weight: 500; }
+  .number::after { content: ''; width: 40px; height: 1px; background: currentColor; }
+  h3 { margin: 8px 0 6px; color: var(--green); font-size: clamp(24px, 2.6vw, 34px); font-weight: 500; line-height: 1.15; letter-spacing: -0.035em; }
+  .step p { max-width: 26em; color: var(--muted); font-size: clamp(16px, 1.3vw, 18px); line-height: 1.5; text-wrap: pretty; }
+
+  .device { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  .phone {
+    position: relative;
+    width: var(--phone, 220px);
+    aspect-ratio: 9 / 18.6;
+    padding: 3.4%;
+    border-radius: calc(var(--phone, 220px) * 0.165);
+    background: #f1f5f2;
+    box-shadow:
+      inset 0 2px 1px rgb(255 255 255 / 0.95),
+      inset 0 -10px 18px rgb(16 59 40 / 0.07),
+      inset 8px 0 16px rgb(255 255 255 / 0.6),
+      inset -8px 0 16px rgb(16 59 40 / 0.05),
+      0 0 0 1px rgb(16 59 40 / 0.06),
+      0 40px 70px -34px rgb(16 59 40 / 0.5),
+      0 16px 28px -16px rgb(16 59 40 / 0.24);
+  }
+  .phone::before, .phone::after {
+    content: '';
+    position: absolute;
+    width: 5px;
+    border-radius: 3px;
+    background: #e3ebe6;
+  }
+  .phone::before { top: 22%; left: -4px; height: 9%; }
+  .phone::after { top: 28%; right: -4px; height: 14%; }
+
+  /* Sizes inside the phone are in em, so the screens shrink and grow with it. */
+  .display {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    border-radius: calc(var(--phone, 220px) * 0.132);
+    background: var(--pale);
+    color: var(--dark-green);
+    font-size: calc(var(--phone, 220px) / 20);
+    line-height: 1.35;
+  }
+  .island { position: absolute; z-index: 2; top: 0.8em; left: 50%; width: 32%; height: 1.9em; border-radius: 1em; background: var(--ink); translate: -50%; }
+  .screen { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 1.1em; padding: 4em 1.1em 1.2em; opacity: 0; scale: 0.97; transition: opacity 0.42s ease, scale 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+  .screen.active { opacity: 1; scale: 1; }
+  .screen b, .screen strong { font-weight: 600; }
+  .screen small { display: block; font-size: 0.9em; }
+  .screen ul { display: grid; gap: 0.7em; padding: 0; list-style: none; }
+  .bar { display: flex; align-items: center; justify-content: space-between; font-size: 1.25em; letter-spacing: -0.02em; }
+  .example { padding: 0.2em 0.7em; border-radius: 99px; background: var(--sage); font-size: 0.68em; font-weight: 500; letter-spacing: 0; }
+  .screen svg { flex: none; width: 1.9em; height: 1.9em; fill: none; stroke: var(--green); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+  .panel { display: grid; gap: 0.3em; padding: 1.3em; border-radius: 1.4em; background: var(--green); color: var(--white); }
+  .panel strong { font-size: 1.7em; font-weight: 500; letter-spacing: -0.03em; line-height: 1.2; }
+  .life { height: 0.45em; margin-top: 1.6em; overflow: hidden; border-radius: 1em; background: rgb(255 255 255 / 0.25); }
+  .life span { display: block; width: calc(12% + var(--t, 0.5) * 50%); height: 100%; border-radius: inherit; background: var(--lime); }
+  .split { display: flex; justify-content: space-between; font-size: 0.9em; }
+  dl { display: grid; margin: 0; padding: 0.3em 1.2em; border-radius: 1.2em; background: var(--white); }
+  dl div { display: flex; justify-content: space-between; gap: 1em; padding-block: 0.8em; }
+  dl div + div { border-top: 1px solid var(--border); }
+  dt { color: var(--muted); }
+  dd { margin: 0; font-weight: 500; }
+  .button { display: grid; place-items: center; height: 3.7em; margin-top: auto; border-radius: 99px; background: var(--lime); font-weight: 600; }
+
+  .documents li { display: flex; align-items: center; gap: 0.8em; padding: 1.1em 1em; border-radius: 1.2em; background: var(--white); font-weight: 500; }
+  .documents span { flex: 1; }
+
+  .ticks li { display: flex; align-items: center; gap: 0.8em; padding: 0.8em 1em; border-radius: 1.2em; background: var(--white); font-weight: 500; }
+
+  .chips { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.5em; }
+  .chips span { padding: 0.6em 0; border-radius: 99px; background: var(--white); font-weight: 500; text-align: center; }
+  .chips .on { background: var(--green); color: var(--white); }
+  .input { display: grid; gap: 0.2em; padding: 0.8em 1.1em; border-radius: 1.2em; background: var(--white); }
+  .input small { color: var(--muted); font-size: 0.85em; }
+  .input span { font-weight: 500; }
+
+  .due { background: var(--lime); color: var(--dark-green); }
+  .due strong { font-size: 2.8em; line-height: 1.15; }
+
+  /* Slides up over the button once everything else has arrived. */
+  .sheet { position: absolute; inset: auto 0.9em 0.9em; padding: 1.2em 1.4em; border-radius: 1.4em; background: var(--dark-green); color: var(--white); }
+
+  .progress { display: none; }
+  .notes { display: none; }
+  .note { display: grid; gap: 10px; justify-items: start; }
+  .card { min-width: 210px; padding: 16px 18px; border: 1px solid var(--border); border-radius: 16px; background: var(--white); box-shadow: 0 14px 30px -18px rgb(16 59 40 / 0.35); color: var(--dark-green); }
+  .card b { display: block; font-size: 16px; font-weight: 500; }
+  .card small { color: var(--muted); font-size: 14px; }
+  .pill { padding: 6px 12px; border-radius: 99px; background: var(--sage); color: var(--dark-green); font-size: 13px; }
+
+  @media (min-width: 960px) {
+    .head { grid-template-columns: 7fr 5fr; column-gap: 64px; align-items: end; }
+    .grid { grid-template-columns: 1fr auto 1fr; align-items: center; justify-items: stretch; gap: clamp(32px, 5vw, 80px); }
+    .notes { display: grid; justify-items: start; }
+    .note:not(.active) { display: none; }
+  }
+
+  /* The scroll effect. The script below marks the active step and sets --t (its progress, 0 to 1). */
+  @media (scripting: enabled) {
+    /* --step is how far the page scrolls for each screen. Longer is slower. */
+    .track { --step: 70svh; height: calc(100svh + 4 * var(--step)); }
+    /* dvh, so that it still fills the screen when a phone's address bar slides away. */
+    .stage { position: sticky; top: 0; height: 100dvh; padding-block: 0; overflow: hidden; }
+    .phone { --phone: clamp(150px, (100svh - 260px) * 0.484, 275px); }
+    .step, .note { grid-area: 1 / 1; opacity: 0; transition: opacity 0.45s ease, translate 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .step { translate: 0 14px; }
+    .note, .note:not(.active) { display: grid; align-content: start; translate: 16px; }
+    .step.active, .note.active { opacity: 1; translate: 0; }
+    .reveal { opacity: 0; translate: 0 0.8em; transition: opacity 0.35s ease, translate 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal.on { opacity: 1; translate: 0; }
+
+    .progress { display: flex; gap: 4px; }
+    .progress button { position: relative; width: 36px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
+    .progress button::before, .progress button::after { content: ''; position: absolute; top: 13px; left: 3px; height: 3px; border-radius: 2px; }
+    .progress button::before { right: 3px; background: var(--sage); }
+    .progress button::after { width: calc(var(--fill, 0) * (100% - 6px)); background: var(--green); }
+
+    @media (min-width: 960px) {
+      .phone { --phone: clamp(200px, (100svh - 170px) * 0.484, 345px); }
+    }
+  }
+</style>
+
+<script>
+  const track = document.querySelector<HTMLElement>('.policy .track');
+  if (track) {
+    const stage = track.querySelector<HTMLElement>('.stage')!;
+    const all = (selector: string) => [...track.querySelectorAll<HTMLElement>(selector)];
+    const groups = [all('.step'), all('.screen'), all('.note')];
+    const screens = groups[1].map((el) => ({ el, parts: [...el.querySelectorAll('.reveal')] }));
+    const buttons = all('.progress button');
+    const count = buttons.length;
+    const clamp = (n: number) => Math.min(1, Math.max(0, n));
+    let request = 0;
+
+    const distance = () => track.offsetHeight - stage.offsetHeight;
+
+    function draw() {
+      request = 0;
+      const position = Math.min(count - 0.001, clamp(-track!.getBoundingClientRect().top / distance()) * count);
+      const current = Math.floor(position);
+      groups.forEach((group) => group.forEach((el, i) => el.classList.toggle('active', i === current)));
+      screens.forEach(({ el, parts }, i) => {
+        const progress = clamp(position - i);
+        el.style.setProperty('--t', progress.toFixed(3));
+        buttons[i].style.setProperty('--fill', progress.toFixed(3));
+        // The parts of a screen arrive one by one as its step goes on.
+        parts.forEach((part, k) => part.classList.toggle('on', progress > 0.06 + (k / parts.length) * 0.7));
+      });
+    }
+    function update() {
+      if (!request) request = requestAnimationFrame(draw);
+    }
+
+    // Only follow the scroll while the phone is close to the screen.
+    new IntersectionObserver(
+      ([entry]) => {
+        const change = entry.isIntersecting ? window.addEventListener : window.removeEventListener;
+        change('scroll', update, { passive: true } as AddEventListenerOptions);
+        change('resize', update);
+        update();
+      },
+      { rootMargin: '50% 0px' },
+    ).observe(track);
+
+    buttons.forEach((button, i) =>
+      button.addEventListener('click', () => {
+        const top = track.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({ top: top + (distance() * (i + 0.8)) / count });
+      }),
+    );
+  }
+</script>
