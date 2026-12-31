@@ -8,25 +8,21 @@ const steps = [
     title: 'Submit information online',
     text: 'Tell us about yourself, your vehicle and your cover. Our team will use your details to prepare your quote.',
     note: { title: 'Details sent', text: 'Our team prepares your quote' },
-    pill: 'Taxi and delivery drivers',
   },
   {
     title: 'Access policy documents online',
     text: 'Your certificate, schedule and policy booklet are kept together, ready to download.',
     note: { title: 'Policy documents', text: '4 documents' },
-    pill: 'All in one place',
   },
   {
     title: 'Check your cover online',
     text: 'See your policy, your vehicle and what you’re covered for whenever you need to.',
     note: { title: 'Cover active', text: 'Comprehensive' },
-    pill: 'Annual or 30 day cover',
   },
   {
     title: 'Make payments online',
     text: 'See what’s due and when, then pay from your phone.',
     note: { title: 'Payment received', text: 'Example payment' },
-    pill: 'Receipts saved to your account',
   },
 ];
 
@@ -140,7 +136,6 @@ const cover = ['Damage to other vehicles', 'Fire and theft', 'Windscreen cover']
             steps.map((step, i) => (
               <div class:list={['note', { active: i === 0 }]}>
                 <div class="card"><b>{step.note.title}</b><small>{step.note.text}</small></div>
-                <span class="pill">{step.pill}</span>
               </div>
             ))
           }
@@ -245,11 +240,10 @@ const cover = ['Damage to other vehicles', 'Fire and theft', 'Windscreen cover']
 
   .progress { display: none; }
   .notes { display: none; }
-  .note { display: grid; gap: 10px; justify-items: start; }
+  .note { display: grid; justify-items: start; }
   .card { min-width: 210px; padding: 16px 18px; border: 1px solid var(--border); border-radius: 16px; background: var(--white); box-shadow: 0 14px 30px -18px rgb(16 59 40 / 0.35); color: var(--dark-green); }
   .card b { display: block; font-size: 16px; font-weight: 500; }
   .card small { color: var(--muted); font-size: 14px; }
-  .pill { padding: 6px 12px; border-radius: 99px; background: var(--sage); color: var(--dark-green); font-size: 13px; }
 
   @media (min-width: 960px) {
     .grid { grid-template-columns: 1fr auto 1fr; align-items: center; justify-items: stretch; gap: clamp(32px, 5vw, 80px); }
