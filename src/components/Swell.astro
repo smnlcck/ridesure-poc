@@ -4,14 +4,29 @@
 // Put it between two sections of different colours:
 //   <Swell />                     white, rises over the end of the section above
 //   <Swell tone="green" spaced /> green, with its own space, so nothing above is covered
+//   <Swell from="white" tone="sage" up={32} down={48} />
+//                                 between two plain sections. To add as little height as possible,
+//                                 it borrows "up" pixels of the space at the end of the section above
+//                                 and "down" pixels at the start of the section below. These are for
+//                                 wide screens, and shrink in step with the sections' own spacing.
+// If a section moves or changes background, change the lines around it to match.
 interface Props {
-  tone?: 'white' | 'green' | 'pale';
+  tone?: 'white' | 'green' | 'sage';
+  from?: 'white' | 'sage';
   spaced?: boolean;
+  up?: number;
+  down?: number;
 }
-const { tone = 'white', spaced = false } = Astro.props;
+const { tone = 'white', from, spaced = false, up = 0, down = 0 } = Astro.props;
 ---
 
-<div class:list={['swell', { spaced }]} data-tone={tone} aria-hidden="true"><div class="shape"></div></div>
+<div
+  class:list={['swell', { spaced, shared: from }]}
+  style={`--to: var(--${tone});${from ? ` --from: var(--${from}); --up: ${up}; --down: ${down};` : ''}`}
+  aria-hidden="true"
+>
+  <div class="shape"></div>
+</div>
 
 <style>
   /* Without motion or JavaScript there is no curve: the sections simply meet. */
@@ -21,21 +36,27 @@ const { tone = 'white', spaced = false } = Astro.props;
     /* Shorter on low screens, so the curve never reaches the testimonial card (450px tall, centred). */
     .swell { --rise: clamp(0px, 50svh - 245px, 18svh); position: relative; z-index: 2; display: block; pointer-events: none; }
     .swell.spaced { --rise: clamp(80px, 15svh, 150px); height: var(--rise); margin-top: -56px; }
+    .swell.shared {
+      --rise: clamp(72px, 12.5svh, 112px);
+      --unit: clamp(0.66px, 5vw / 72, 1px);
+      height: var(--rise);
+      margin-block: calc(var(--up) * -1 * var(--unit)) calc(var(--down) * -1 * var(--unit));
+      background: var(--from);
+    }
     .shape {
       position: absolute;
       inset: auto 0 -1px;
       height: calc(var(--rise) + 1px);
-      background: var(--white);
+      background: var(--to);
       clip-path: inset(100% 0 0);
     }
-    [data-tone='green'] .shape { background: var(--green); }
-    [data-tone='pale'] .shape { background: var(--pale); }
     /* The curve replaces the footer's rounded corners. */
     .swell + :global(footer) { border-radius: 0; }
 
     @media (max-width: 759px) {
       .swell { --rise: 12svh; }
       .swell.spaced { --rise: 80px; margin-top: -32px; }
+      .swell.shared { --rise: 72px; --unit: 0.5px; }
     }
   }
 </style>
