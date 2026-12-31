@@ -64,11 +64,18 @@ const { tone = 'white', from, spaced = false, up = 0, down = 0 } = Astro.props;
 <script>
   const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
   const REST = 0.3; // where the next section's top edge is when the curve has gone flat: 0.3 = 30% down the screen
-  const WIDTH = 0.2; // how wide the first swell is
-  const POINTS = 60;
+  const STEEPEST = 0.12; // the curve is never taller than this share of its width, so that it stays soft on phones
+  const POINTS = 30; // on each side
 
   const clamp = (n: number) => Math.min(1, Math.max(0, n));
   const ease = (n: number) => n * n * (3 - 2 * n);
+
+  // The same curve as the "Back to top" tab: how far across (0 to 1) and how high (0 to 1) each point is.
+  const left = Array.from({ length: POINTS + 1 }, (_, i) => {
+    const t = i / POINTS;
+    return { x: 0.6 * t * (1 - t) ** 2 + 0.96 * t ** 2 * (1 - t) + 0.5 * t ** 3, y: ease(t) };
+  });
+  const curve = [...left, ...left.slice(0, -1).reverse().map(({ x, y }) => ({ x: 1 - x, y }))];
 
   document.querySelectorAll<HTMLElement>('.swell').forEach((swell) => {
     const shape = swell.querySelector<HTMLElement>('.shape')!;
@@ -79,20 +86,16 @@ const { tone = 'white', from, spaced = false, up = 0, down = 0 } = Astro.props;
       const screen = window.innerHeight;
       const edge = swell.getBoundingClientRect().bottom;
       // Near the end of the page the edge may never get that high, so finish where scrolling stops.
-      const left = document.documentElement.scrollHeight - screen - window.scrollY;
-      const rest = Math.max(REST * screen, edge - left);
+      const remaining = document.documentElement.scrollHeight - screen - window.scrollY;
+      const rest = Math.max(REST * screen, edge - remaining);
       const progress = clamp((screen - edge) / Math.max(1, screen - rest));
 
       const middle = 1 - (1 - progress) ** 2.4;
       const sides = ease(clamp((progress - 0.35) / 0.65));
-      const points = ['100% 100%', '0% 100%'];
-      for (let i = 0; i <= POINTS; i++) {
-        const x = i / POINTS;
-        const bell = (1 + ((x - 0.5) / WIDTH) ** 2) ** -1.5;
-        const height = sides + (middle - sides) * bell;
-        points.push(`${(x * 100).toFixed(2)}% ${((1 - height) * 100).toFixed(2)}%`);
-      }
-      shape.style.clipPath = `polygon(${points.join()})`;
+      const tallest = (STEEPEST * shape.offsetWidth) / Math.max(1, shape.offsetHeight);
+      const bump = Math.min(middle - sides, tallest);
+      const points = curve.map(({ x, y }) => `${(x * 100).toFixed(2)}% ${((1 - sides - bump * y) * 100).toFixed(2)}%`);
+      shape.style.clipPath = `polygon(100% 100%, 0% 100%, ${points.join()})`;
     }
     function update() {
       if (motion.matches && !request) request = requestAnimationFrame(draw);
