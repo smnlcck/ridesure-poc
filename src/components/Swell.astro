@@ -19,8 +19,8 @@ const { tone = 'white', spaced = false } = Astro.props;
 
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
     /* Shorter on low screens, so the curve never reaches the testimonial card (450px tall, centred). */
-    .swell { --rise: clamp(0px, 50svh - 245px, 24svh); position: relative; z-index: 2; display: block; pointer-events: none; }
-    .swell.spaced { --rise: clamp(110px, 20svh, 200px); height: var(--rise); margin-top: -56px; }
+    .swell { --rise: clamp(0px, 50svh - 245px, 18svh); position: relative; z-index: 2; display: block; pointer-events: none; }
+    .swell.spaced { --rise: clamp(80px, 15svh, 150px); height: var(--rise); margin-top: -56px; }
     .shape {
       position: absolute;
       inset: auto 0 -1px;
@@ -34,8 +34,8 @@ const { tone = 'white', spaced = false } = Astro.props;
     .swell + :global(footer) { border-radius: 0; }
 
     @media (max-width: 759px) {
-      .swell { --rise: 16svh; }
-      .swell.spaced { --rise: 110px; margin-top: -32px; }
+      .swell { --rise: 12svh; }
+      .swell.spaced { --rise: 80px; margin-top: -32px; }
     }
   }
 </style>
