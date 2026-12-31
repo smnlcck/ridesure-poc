@@ -15,15 +15,19 @@ export const site = {
 // The homepage address, including the folder that GitHub Pages adds.
 export const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
+// Where the quote links go until the quote form pages exist: the quote starter in the second hero.
+// If the two quote cards come back (see src/pages/index.astro), this can be `${home}#quote` again.
+const quote = `${home}#quote-starter`;
+
 // Links to pages that don't exist yet point to a section of the homepage.
 // Swap each one for the real page address (like "taxi" below) once it is built.
 export const links = {
   home,
-  quote: `${home}#quote`,
+  quote,
   taxi: `${home}taxi-insurance/`,
-  taxiQuote: `${home}#quote`,
-  delivery: `${home}#quote`,
-  deliveryQuote: `${home}#quote`,
+  taxiQuote: quote,
+  delivery: quote,
+  deliveryQuote: quote,
   claims: `${home}taxi-insurance/#faq`, // has the claims questions until the Claims page exists
   about: `${home}#support`,
   contact: `${home}#footer`,

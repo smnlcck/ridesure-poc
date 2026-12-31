@@ -44,7 +44,7 @@ const questions = [
     </p>
   </div>
 
-  <form class="box" aria-labelledby="quote-starter-title">
+  <form id="quote-starter" class="box" aria-labelledby="quote-starter-title">
     <p class="box-title" id="quote-starter-title">Start your quote</p>
     {
       questions.map((question) => (
@@ -86,6 +86,7 @@ const questions = [
   .copy .lead { max-width: 30em; }
 
   .box {
+    scroll-margin-top: clamp(24px, 7vw, 100px);
     display: flex;
     flex-direction: column;
     gap: 26px;
