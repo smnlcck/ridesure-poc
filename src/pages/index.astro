@@ -1,7 +1,6 @@
 ---
 // The homepage. Each section is its own file in src/sections.
 // To hide a section, remove its line here. To reorder, move the line.
-// <Swell /> is the curved transition between two sections: keep its colours in step with them.
 import Base from '../layouts/Base.astro';
 import Swell from '../components/Swell.astro';
 import Header from '../sections/Header.astro';
@@ -23,17 +22,13 @@ import Footer from '../sections/Footer.astro';
     <QuoteCards />
     {/* Alternative hero, shown here so that it can be compared with <Hero /> above. Keep one of the two. */}
     <HeroQuote />
-    <Swell from="white" to="dark-green" />
     <News />
-    <Swell from="dark-green" to="pale" />
     <Support />
-    <Swell from="pale" to="green" />
     <WhyRidesure />
-    <Swell from="green" to="white" />
     <Testimonials />
-    <Swell to="white" over />
+    <Swell />
     <Faq />
   </main>
-  <Swell from="white" to="green" />
+  <Swell tone="green" spaced />
   <Footer />
 </Base>

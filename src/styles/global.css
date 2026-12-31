@@ -6,7 +6,6 @@
   --white: #ffffff;
 
   --pale: #eff5f1;
-  --mint: #d6ffc3; /* a tint of the lime */
   --ink: #0a1f15;
   --muted: #4f5b55;
   --border: #d9e2dd;
@@ -49,10 +48,6 @@ a:hover, button:hover { filter: brightness(1.1); }
   text-wrap: balance;
 }
 .lead { color: var(--muted); font-size: clamp(17px, 1.6vw, 20px); line-height: 1.55; text-wrap: pretty; }
-/* Sections with a dark background. Light panels inside them use .on-light. */
-.on-dark { --ink: var(--white); --muted: #d3e6da; --border: rgb(255 255 255 / 0.22); color: var(--ink); }
-.on-dark .heading { color: var(--white); }
-.on-light { --ink: #0a1f15; --muted: #4f5b55; --border: #d9e2dd; color: var(--ink); }
 /* The logo. Small sizes need looser letter spacing than the large footer one to look the same. */
 .wordmark { font-weight: 500; letter-spacing: -0.045em; line-height: 44px; text-decoration: none; }
 .wordmark.logo { letter-spacing: -0.02em; }

@@ -2,7 +2,6 @@
 // The Taxi Insurance page. Each section is its own file in src/sections.
 // To hide a section, remove its line here. To reorder, move the line.
 import Base from '../layouts/Base.astro';
-import Swell from '../components/Swell.astro';
 import Header from '../sections/Header.astro';
 import TaxiHero from '../sections/TaxiHero.astro';
 import CoverTable from '../sections/CoverTable.astro';
@@ -39,15 +38,10 @@ const questions = [
   <Header />
   <main>
     <TaxiHero />
-    <Swell from="white" to="dark-green" />
     <CoverTable title="What’s covered" lead="Our taxi cover is comprehensive. Your policy documents show the exact terms." plans={['taxi']} />
-    <Swell from="dark-green" to="mint" />
     <TaxiEligibility />
-    <Swell from="mint" to="white" />
     <Faq title="Taxi insurance questions" lead="Straight answers about cover, quotes and claims." questions={questions} />
-    <Swell from="white" to="lime" />
     <TaxiQuote />
   </main>
-  <Swell from="lime" to="green" />
   <Footer />
 </Base>

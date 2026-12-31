@@ -20,7 +20,7 @@ Then open http://localhost:4321/ridesure-poc. `npm run build` makes the finished
 | Which homepage sections show, and their order | `src/pages/index.astro` |
 | The same for the Taxi Insurance page | `src/pages/taxi-insurance.astro` |
 | The wording or layout of one section | its file in `src/sections/` |
-| The curved transition between two sections | `src/components/Swell.astro`, placed between sections in `src/pages/`. Its `from` and `to` are the backgrounds of the sections above and below |
+| The curved transition between two sections | `src/components/Swell.astro`, placed in `src/pages/index.astro` |
 | What each policy covers | `src/data/cover.ts` |
 | Brand colours | the top of `src/styles/global.css` |
 | Phone, email, address, legal text, menus and links | `src/data/site.ts` |

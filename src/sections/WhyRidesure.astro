@@ -41,14 +41,13 @@ const rows = [
 ];
 ---
 
-<section id="why" class="why on-dark">
-  <div class="wrap section">
+<section id="why" class="wrap section why">
   <h2 class="heading" id="why-title">Why choose Ridesure?</h2>
   <table role="table" aria-labelledby="why-title">
     <thead role="rowgroup">
       <tr role="row">
         <td role="cell"></td>
-        <th class="ours on-light" role="columnheader" scope="col"><span>{columns.ridesure}</span></th>
+        <th class="ours" role="columnheader" scope="col"><span>{columns.ridesure}</span></th>
         <th class="other" role="columnheader" scope="col"><span>{columns.other}</span></th>
       </tr>
     </thead>
@@ -57,7 +56,7 @@ const rows = [
         rows.map((row) => (
           <tr role="row">
             <th role="rowheader" scope="row"><span>{row.label}</span></th>
-            <td class="ours on-light" role="cell">
+            <td class="ours" role="cell">
               <span class="who" aria-hidden="true">{columns.ridesure}</span>
               <span class="value">
                 <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
@@ -82,20 +81,18 @@ const rows = [
       }
     </tbody>
   </table>
-  <div class="more"><Button href={links.taxi} tone="lime">See our taxi cover</Button></div>
-  </div>
+  <div class="more"><Button href={links.taxi}>See our taxi cover</Button></div>
 </section>
 
 <style>
-  .why { background: var(--green); }
   table, thead, tbody { display: block; }
   table { margin-top: clamp(28px, 3.4vw, 48px); }
   tr { display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 31fr) minmax(0, 29fr); }
   th, td { padding: 0; font-weight: inherit; text-align: left; }
   tbody tr + tr { border-top: 1px solid var(--border); }
 
-  /* Ridesure's column is one white panel from top to bottom. */
-  .ours { background: var(--white); }
+  /* Ridesure's column is one tinted panel from top to bottom. */
+  .ours { background: var(--pale); }
   thead .ours { padding: 12px 12px 8px; border-radius: 16px 16px 0 0; }
   tbody tr:last-child .ours { border-radius: 0 0 16px 16px; }
   thead th span {
@@ -127,8 +124,7 @@ const rows = [
     tbody tr:first-child { padding-top: 0; }
     tbody th, tbody td, tbody .other { padding: 0; }
     tbody th span { display: inline-block; padding: 6px 14px; border-radius: 999px; background: #dcf3e2; color: var(--green); font-size: 16px; }
-    /* The row is one column here, so Ridesure's side sits in its own small panel. */
-    tbody .ours, tbody tr:last-child .ours { padding: 16px; border-radius: 16px; }
+    .ours { background: none; }
     .who { display: block; margin-bottom: 6px; font-weight: 500; }
     .more { margin-top: 4px; }
   }
