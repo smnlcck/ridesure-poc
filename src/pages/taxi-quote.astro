@@ -5,12 +5,17 @@ import Header from '../sections/Header.astro';
 import QuoteForm from '../sections/QuoteForm.astro';
 import Footer from '../sections/Footer.astro';
 import { claimQuestions, taxiQuote } from '../data/taxi-quote';
+
+const intro = [
+  'To prepare an accurate quotation, we need to collect information about you, your driving history and your vehicle.',
+  'Our team will prepare your quote and email it to you.',
+];
 ---
 
 <Base title="Get a taxi insurance quote | RideSure" description="Send us your details for a taxi insurance quote. Our team will prepare your quote and email it to you.">
   <Header />
   <main>
-    <QuoteForm title="Get your taxi quote" name="Your taxi quote" sections={taxiQuote} claimQuestions={claimQuestions} />
+    <QuoteForm title="Get your taxi quote" intro={intro} name="Your taxi quote" sections={taxiQuote} claimQuestions={claimQuestions} />
   </main>
   <Footer />
 </Base>
