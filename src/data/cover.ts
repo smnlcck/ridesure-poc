@@ -8,7 +8,7 @@ export const plans = {
 };
 export type Plan = keyof typeof plans;
 
-// "Ask us" marks cover that Ridesure still has to confirm.
+// "Ask us" marks cover that RideSure still has to confirm.
 const YES = 'Included';
 const NO = 'Not included';
 const ASK = 'Ask us';

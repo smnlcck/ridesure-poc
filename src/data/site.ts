@@ -1,6 +1,6 @@
 // Business details and links used across the site.
 export const site = {
-  name: 'Ridesure',
+  name: 'RideSure',
   description: 'Insurance for taxi and food delivery drivers in Ireland.',
   phone: '01 553 1458',
   phoneHref: 'tel:+35315531458',
@@ -9,7 +9,7 @@ export const site = {
   hours: 'Monday to Friday, 9am to 5pm',
   address: 'ReSure House, Steeple View Court, Church Road, Malahide, Dublin, K36\u00a0Y673',
   legal:
-    'Margin Investments Ltd t/a NFP, Ridesure is authorised and regulated by the Central Bank of Ireland. Registered in Ireland No. 288386. Cover is underwritten by Wakam, which is authorised by the ACPR in France and regulated by the Central Bank of Ireland for conduct of business rules.',
+    'Margin Investments Ltd t/a NFP, RideSure is authorised and regulated by the Central Bank of Ireland. Registered in Ireland No. 288386. Cover is underwritten by Wakam, which is authorised by the ACPR in France and regulated by the Central Bank of Ireland for conduct of business rules.',
 };
 
 // The homepage address, including the folder that GitHub Pages adds.

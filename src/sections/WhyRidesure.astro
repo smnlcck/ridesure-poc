@@ -1,12 +1,12 @@
 ---
 import Button from '../components/Button.astro';
-// A table that compares Ridesure with the alternatives.
+// A table that compares RideSure with the alternatives.
 import { links } from '../data/site';
 
-const columns = { ridesure: 'With Ridesure', other: 'Other options' };
+const columns = { ridesure: 'With RideSure', other: 'Other options' };
 
-// The "ridesure" side comes from Ridesure's current site. The "other" side is draft wording:
-// Ridesure needs to confirm that each line is fair and can be backed up before launch.
+// The "ridesure" side comes from RideSure's current site. The "other" side is draft wording:
+// RideSure needs to confirm that each line is fair and can be backed up before launch.
 const rows = [
   {
     label: 'Policy set up',
@@ -42,7 +42,7 @@ const rows = [
 ---
 
 <section id="why" class="wrap section why">
-  <h2 class="heading" id="why-title">Why choose Ridesure?</h2>
+  <h2 class="heading" id="why-title">Why choose RideSure?</h2>
   <table role="table" aria-labelledby="why-title">
     <thead role="rowgroup">
       <tr role="row">
@@ -91,7 +91,7 @@ const rows = [
   th, td { padding: 0; font-weight: inherit; text-align: left; }
   tbody tr + tr { border-top: 1px solid var(--border); }
 
-  /* Ridesure's column is one tinted panel from top to bottom. */
+  /* RideSure's column is one tinted panel from top to bottom. */
   .ours { background: var(--pale); }
   thead .ours { padding: 12px 12px 8px; border-radius: 16px 16px 0 0; }
   tbody tr:last-child .ours { border-radius: 0 0 16px 16px; }

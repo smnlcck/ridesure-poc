@@ -1,6 +1,6 @@
-# Ridesure website
+# RideSure website
 
-Proof of concept for the new Ridesure website. The homepage is Draft 2, based on the Framer design.
+Proof of concept for the new RideSure website. The homepage is Draft 2, based on the Framer design.
 
 ## Run it on your computer
 
@@ -36,6 +36,6 @@ Every push to `main` updates the GitHub Pages site, using `.github/workflows/pag
 
 - **Pages:** only the homepage and the Taxi Insurance page exist. Links to other pages point to homepage sections until those pages are built (`links` in `src/data/site.ts`).
 - **Placeholders:** the three testimonials (`src/sections/Testimonials.astro`) and the three articles are sample content.
-- **Cover to confirm with Ridesure:** the "Ask us" values for delivery drivers in `src/data/cover.ts`.
-- **Legal wording:** Ridesure needs to approve the insurer statement in the footer.
+- **Cover to confirm with RideSure:** the "Ask us" values for delivery drivers in `src/data/cover.ts`.
+- **Legal wording:** RideSure needs to approve the insurer statement in the footer.
 - **Before launch:** remove the `noindex` line in `src/layouts/Base.astro`.
