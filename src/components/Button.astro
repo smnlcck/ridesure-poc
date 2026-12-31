@@ -1,19 +1,22 @@
 ---
 // The button for calls to action in page sections. Its arrow turns on hover.
 // tone: "green" on white or pale backgrounds, "dark" on lime, "lime" for a page's main action.
+// Without a link it is the button that sends a form.
 interface Props {
-  href: string;
+  href?: string;
   tone?: 'green' | 'dark' | 'lime';
+  disabled?: boolean;
 }
-const { href, tone = 'green' } = Astro.props;
+const { href, tone = 'green', disabled } = Astro.props;
+const Tag = href ? 'a' : 'button';
 ---
 
-<a class:list={['button', tone]} href={href}>
+<Tag class:list={['button', tone]} href={href} type={href ? undefined : 'submit'} disabled={disabled}>
   <slot />
   <span class="arrow" aria-hidden="true">
     <svg width="20" height="20" viewBox="0 0 20 20"><path d="M5 15 15 5 M6.5 5H15v8.5" /></svg>
   </span>
-</a>
+</Tag>
 
 <style>
   .button {
@@ -22,14 +25,17 @@ const { href, tone = 'green' } = Astro.props;
     align-items: center;
     gap: 20px;
     padding: 8px 8px 8px 28px;
+    border: 0;
     border-radius: 999px;
     background: var(--pill);
     color: var(--text);
+    font-family: inherit;
     font-size: 18px;
     font-weight: 500;
     line-height: 1.2;
     letter-spacing: -0.03em;
     text-decoration: none;
+    cursor: pointer;
     transition: background 0.2s;
   }
   .green { --pill: var(--green); --pill-hover: var(--dark-green); --text: var(--white); --disc: var(--lime); --icon: var(--dark-green); }

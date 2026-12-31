@@ -19,6 +19,8 @@ Then open http://localhost:4321/ridesure-poc. `npm run build` makes the finished
 | --- | --- |
 | Which homepage sections show, and their order | `src/pages/index.astro` |
 | The same for the Taxi Insurance page | `src/pages/taxi-insurance.astro` |
+| The questions in the taxi quote form | `src/data/taxi-quote.ts` |
+| How the quote form looks and works | `src/sections/QuoteForm.astro` and `src/components/form/` |
 | The wording or layout of one section | its file in `src/sections/` |
 | The curved transition between two sections | `src/components/Swell.astro`, placed in `src/pages/index.astro` |
 | What each policy covers | `src/data/cover.ts` |
@@ -34,7 +36,9 @@ Every push to `main` updates the GitHub Pages site, using `.github/workflows/pag
 
 ## Still to do
 
-- **Pages:** only the homepage and the Taxi Insurance page exist. Links to other pages point to homepage sections until those pages are built (`links` in `src/data/site.ts`).
+- **Taxi quote form:** it doesn't send or save anything yet. It needs a secure place to send details and files to, then remove the preview wording in `src/sections/QuoteForm.astro`. The current form also looks up the vehicle by registration and the address by Eircode; this one asks for them.
+- **Form wording to confirm with RideSure:** some questions are shortened from the current form, including the consent to keep details for 12 months.
+- **Pages:** only the homepage, the Taxi Insurance page and the taxi quote form exist. Links to other pages point to homepage sections until those pages are built (`links` in `src/data/site.ts`).
 - **Online account:** "Access your policy online" (`src/sections/PolicyPhone.astro`) shows an online account and payments, which have not been built. Its copy is a draft and the phone shows example details.
 - **Placeholders:** the three testimonials (`src/sections/Testimonials.astro`) and the three articles are sample content.
 - **Cover to confirm with RideSure:** the "Ask us" values for delivery drivers in `src/data/cover.ts`.

@@ -13,7 +13,7 @@ const { heading: Heading = 'h2' } = Astro.props;
 const title = 'Send us your *details* *online*';
 
 // The first choice in each list is selected to begin with.
-// The answers are not sent anywhere yet: that comes with the quote form pages.
+// The taxi quote form opens with the chosen Policy Term. The delivery form doesn't exist yet.
 const questions = [
   {
     name: 'vehicle',
@@ -158,3 +158,18 @@ const questions = [
   .box:has([value='taxi']:checked) .for-delivery,
   .box:not(:has([value='taxi']:checked)) .for-taxi { display: none; }
 </style>
+
+<script>
+  // Take the chosen Policy Term to the taxi quote form.
+  const starter = document.querySelector<HTMLFormElement>('#quote-starter');
+  const taxi = starter?.querySelector<HTMLAnchorElement>('.for-taxi');
+  if (starter && taxi) {
+    const page = taxi.href;
+    const update = () => {
+      const term = new FormData(starter).get('term');
+      taxi.href = term === '30-day' ? `${page}?term=30-day` : page;
+    };
+    starter.addEventListener('change', update);
+    window.addEventListener('pageshow', update);
+  }
+</script>

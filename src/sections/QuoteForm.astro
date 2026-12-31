@@ -1,0 +1,508 @@
+---
+// A quote form: numbered sections on the left, and a panel that follows along on the right.
+// The questions come from a file in src/data, so another form (such as delivery) can use this too.
+// It does not send or save anything yet. When it can, do that where the script says "Send here".
+import { Image } from 'astro:assets';
+import adviser from '../assets/adviser.jpg';
+import Button from '../components/Button.astro';
+import Question from '../components/form/Question.astro';
+import type { Question as QuestionData, Section } from '../data/taxi-quote';
+import { links } from '../data/site';
+
+interface Props {
+  title: string;
+  name: string;
+  sections: Section[];
+  claimQuestions: QuestionData[];
+}
+const { title, name, sections, claimQuestions } = Astro.props;
+---
+
+<div class="quote-form">
+  <div class="editor">
+    <form id="quote-form" novalidate aria-labelledby="quote-title">
+      <h1 id="quote-title">{title}</h1>
+      <p class="lead">Tell us about you, your driving and your vehicle. Our team will prepare your quote and email it to you.</p>
+      <p class="key">Questions marked * need an answer.</p>
+
+      {
+        sections.map((section, i) => (
+          <section id={section.id} class="part" data-title={section.title} aria-labelledby={`${section.id}-title`}>
+            <h2 id={`${section.id}-title`}>{i + 1}. {section.title}</h2>
+            <div class="grid">
+              {section.questions.map((question) =>
+                question.type === 'claims' ? (
+                  <div class="claims" data-show={question.showIf} hidden>
+                    <div class="claims-list" />
+                    <button class="add" type="button">Add another claim</button>
+                    <template>
+                      <div class="claim" role="group" aria-label="Claim">
+                        <div class="claim-head">
+                          <h3 tabindex="-1">Claim</h3>
+                          <button class="remove" type="button">Remove</button>
+                        </div>
+                        <div class="grid">
+                          {claimQuestions.map((claim) => <Question question={claim} suffix="__n__" />)}
+                        </div>
+                      </div>
+                    </template>
+                  </div>
+                ) : (
+                  <Question question={question} />
+                ),
+              )}
+            </div>
+          </section>
+        ))
+      }
+
+      <div class="send">
+        <p class="status" role="status"></p>
+        {/* The script turns the button on, so answers can never end up in the page address without it. */}
+        <Button disabled>Send my details</Button>
+        <p class="preview">This is a preview. The form doesn’t send or save your details yet.</p>
+      </div>
+    </form>
+
+    <div class="done" hidden>
+      <h1 tabindex="-1">That’s everything we need</h1>
+      <p class="lead">
+        On the finished site, our team would now prepare your quote and email it to <strong class="done-email"></strong>.
+        This is a preview, so nothing has been sent or saved.
+      </p>
+      <div class="done-actions">
+        <Button href={links.home}>Back to the homepage</Button>
+        <button class="back" type="button">Check my answers</button>
+      </div>
+    </div>
+
+    <div class="bar" aria-hidden="true">
+      <span class="bar-title">{sections[0].title}</span>
+      <span class="count">1 / {sections.length}</span>
+      <i></i>
+    </div>
+  </div>
+
+  <aside class="panel" aria-label={name}>
+    <div class="panel-head"><span>{name}</span><span class="count" aria-hidden="true">1 / {sections.length}</span></div>
+    <p class="plan" data-answer="term">Annual cover</p>
+    <dl>
+      <div><dt>Cover starts</dt><dd data-answer="startDate" data-empty="Not chosen">Not chosen</dd></div>
+      <div><dt>Vehicle</dt><dd data-answer="reg" data-empty="Not added">Not added</dd></div>
+    </dl>
+    <nav aria-label="Form sections">
+      <ol role="list">
+        {
+          sections.map((section) => (
+            <li>
+              <a href={`#${section.id}`}>
+                {section.title}
+                <span class="tick">
+                  <svg width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" /><path d="m8.5 14.5 3.7 3.7 7.3-8" /></svg>
+                  <span class="sr-only"></span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+    <div class="team">
+      <Image src={adviser} alt="" width={160} height={160} />
+      <p><strong>The RideSure team</strong> Once you send your details, we prepare your quote and email it to you.</p>
+    </div>
+  </aside>
+</div>
+
+<style>
+  [hidden] { display: none !important; }
+  .quote-form {
+    --edge: 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 40%);
+    gap: clamp(40px, 5vw, 88px);
+    max-width: 1560px;
+    margin-inline: auto;
+    padding: 4px var(--edge) 0 clamp(24px, 5vw, 88px);
+    color: var(--green);
+  }
+  .editor { min-width: 0; padding-block: clamp(20px, 3vw, 44px) clamp(72px, 9vw, 130px); }
+  h1 { font-size: clamp(42px, 5.2vw, 80px); font-weight: 500; line-height: 1.02; letter-spacing: -0.045em; text-wrap: balance; outline: none; }
+  .lead { max-width: 32em; margin-top: 20px; }
+  .key { margin-top: 12px; color: var(--muted); font-size: 15px; }
+  .part { margin-top: clamp(44px, 4.6vw, 72px); padding-top: clamp(36px, 4vw, 64px); border-top: 1px solid var(--border); }
+  .part:first-of-type { margin-top: 0; border-top: 0; }
+  h2 { margin-bottom: 30px; font-size: clamp(32px, 3.1vw, 48px); font-weight: 500; line-height: 1.08; letter-spacing: -0.045em; }
+  .grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 30px 18px; }
+
+  .claims { grid-column: 1 / -1; }
+  .claims-list { display: grid; gap: 20px; }
+  .claims-list :global(.claim) { padding: clamp(18px, 2vw, 28px); border: 1px solid var(--border); border-radius: 18px; }
+  .claims-list :global(.claim .box) { background-color: var(--white); }
+  .claim-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+  h3 { font-size: 24px; font-weight: 500; line-height: 1.2; letter-spacing: -0.035em; outline: none; }
+  .add, .remove, .back { border: 0; background: none; color: var(--green); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .add, .back { min-height: 48px; padding: 0 4px; font-size: 17px; }
+  .add { margin-top: 12px; }
+  .remove { min-height: 44px; padding: 0 4px; }
+
+  .send { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; margin-top: clamp(40px, 4vw, 56px); }
+  .status { color: #a32020; font-weight: 500; }
+  .status:empty { display: none; }
+  .preview { color: var(--muted); font-size: 15px; }
+  .done-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 36px; }
+  .done strong { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+
+  /* The panel stays in view, and makes room for the header whenever that is showing. */
+  .panel {
+    position: sticky;
+    top: 100px;
+    display: flex;
+    flex-direction: column;
+    align-self: start;
+    min-height: min(calc(100svh - 124px), 860px);
+    margin-bottom: 24px;
+    padding: clamp(22px, 2.4vw, 40px);
+    border-radius: 24px;
+    background: var(--dark-green);
+    color: var(--white);
+    transition: top 0.46s cubic-bezier(0.33, 1, 0.68, 1);
+  }
+  :global(body:has(.header.tucked)) .panel { top: 24px; }
+  .panel-head { display: flex; justify-content: space-between; gap: 16px; font-weight: 500; }
+  .count { font-variant-numeric: tabular-nums; }
+  .plan { margin-top: 18px; color: var(--lime); font-size: clamp(38px, 4vw, 64px); font-weight: 500; line-height: 1; letter-spacing: -0.05em; }
+  dl { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 22px 0; }
+  dt { opacity: 0.84; font-size: 15px; }
+  dd { margin: 2px 0 0; font-size: clamp(20px, 1.9vw, 28px); font-weight: 500; line-height: 1.2; letter-spacing: -0.035em; overflow-wrap: anywhere; }
+  dd[data-answer='reg'] { text-transform: uppercase; }
+  dd.empty { opacity: 0.6; text-transform: none; }
+  nav { padding-block: 12px; border-block: 1px solid rgb(255 255 255 / 0.3); }
+  ol { margin: 0; padding: 0; list-style: none; }
+  nav a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 42px; color: inherit; font-size: 17px; text-decoration: none; }
+  nav a:hover { color: var(--lime); }
+  nav a:focus-visible { outline-color: var(--lime); box-shadow: none; }
+  .current { font-weight: 600; }
+  .tick { display: flex; }
+  .tick circle { fill: none; stroke: rgb(255 255 255 / 0.5); stroke-width: 2; }
+  .tick path { fill: none; stroke: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .complete circle { fill: var(--lime); stroke: var(--lime); }
+  .complete path { stroke: var(--dark-green); }
+  .team { display: flex; align-items: center; gap: 16px; margin-top: auto; padding-top: 22px; }
+  .team img { flex: none; width: 76px; height: 76px; border-radius: 50%; object-fit: cover; }
+  .team p { font-size: 15px; line-height: 1.4; }
+  .team strong { display: block; margin-bottom: 2px; font-size: 17px; font-weight: 600; }
+
+  /* On phones and tablets a slim bar at the bottom shows how far along you are. */
+  .bar { display: none; }
+  @media (max-width: 959px) {
+    .quote-form { display: block; padding-inline: var(--gutter); }
+    .panel { display: none; }
+    .editor { max-width: 720px; margin-inline: auto; }
+    .bar {
+      position: sticky;
+      bottom: 12px;
+      z-index: 5;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 40px;
+      padding: 13px 22px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: var(--dark-green);
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .bar i { position: absolute; bottom: 0; left: 0; width: 100%; height: 4px; background: var(--lime); transform-origin: left; scale: var(--progress, 0.1667) 1; transition: scale 0.4s; }
+    .done:not([hidden]) + .bar { display: none; }
+  }
+  @media (max-height: 719px) {
+    .team { display: none; }
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#quote-form');
+  if (form) setUp(form);
+
+  type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+
+  function setUp(form: HTMLFormElement) {
+    const root = form.closest<HTMLElement>('.quote-form')!;
+    const all = <T extends Element>(selector: string, from: ParentNode = root) => [...from.querySelectorAll<T>(selector)];
+    const controls = (from: ParentNode) => all<Control>('input, select, textarea', from);
+    const parts = all<HTMLElement>('.part');
+    const navLinks = all<HTMLAnchorElement>('.panel nav a');
+    const status = form.querySelector<HTMLElement>('.status')!;
+    const done = root.querySelector<HTMLElement>('.done')!;
+
+    /* ---------- Answers ---------- */
+
+    // The answers to a question. Questions that aren't showing have none.
+    function answers(name: string): string[] {
+      return controls(form)
+        .filter((control) => control.name === name && !control.disabled)
+        .filter((control) => !(control instanceof HTMLInputElement && /radio|checkbox/.test(control.type)) || control.checked)
+        .map((control) => control.value.trim())
+        .filter(Boolean);
+    }
+
+    // Reads rules like "a=Yes & b=1,2 | c=No".
+    const applies = (rule: string) =>
+      rule.split('|').some((option) =>
+        option.split('&').every((test) => {
+          const [name, wanted] = test.split('=').map((text) => text.trim());
+          return answers(name).some((answer) => wanted.split(',').includes(answer));
+        }),
+      );
+
+    /* ---------- Checks ---------- */
+
+    const today = () => {
+      const now = new Date();
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    };
+    const iso = (date: Date) =>
+      [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
+
+    // What is wrong with the answer, or nothing.
+    function problem(question: HTMLElement): string {
+      const { type, required, match } = question.dataset;
+      const needed = required === 'true';
+      const fields = controls(question);
+      const field = fields[0] as HTMLInputElement;
+
+      if (type === 'slider' || type === 'chips' || type === 'checks') {
+        return needed && !fields.some((option) => (option as HTMLInputElement).checked) ? 'Please choose an option.' : '';
+      }
+      if (type === 'date') {
+        const [day, month, year] = fields.map((part) => part.value.trim());
+        if (!day && !month && !year) return needed ? 'Please enter the date.' : '';
+        const date = new Date(Number(year), Number(month) - 1, Number(day));
+        const real = /^\d{4}$/.test(year) && Number(year) >= 1900 && date.getMonth() === Number(month) - 1 && date.getDate() === Number(day);
+        if (!real) return 'Please enter a full date, like 27 03 1985.';
+        return date > today() ? 'This date can’t be in the future.' : '';
+      }
+
+      const value = field.value.trim();
+      if (type === 'start' && field.validity.badInput) return 'Please enter a full date.';
+      if (!value) {
+        if (!needed) return '';
+        if (type === 'upload') return 'Please add a file.';
+        return type === 'select' ? 'Please choose an option.' : 'Please fill this in.';
+      }
+      if (type === 'start') return value < iso(today()) ? 'Please choose today or a later date.' : '';
+      if (type === 'email') {
+        if (!field.validity.valid) return 'Please enter a full email address, like you@email.com.';
+        return match && value.toLowerCase() !== answers(match)[0]?.toLowerCase() ? 'The two email addresses don’t match.' : '';
+      }
+      if (type === 'tel') return /^[+()\d\s.-]{6,30}$/.test(value) ? '' : 'Please enter a phone number, using digits only.';
+      if (type === 'number' || type === 'money') {
+        const number = Number(value.replace(/[,\s]/g, ''));
+        const min = Number(field.dataset.min ?? 0);
+        const max = Number(field.dataset.max ?? Infinity);
+        if (!(number >= min)) return 'Please enter a number.';
+        return number > max ? 'Please check this number.' : '';
+      }
+      return '';
+    }
+
+    const showing = (from: ParentNode) => all<HTMLElement>('.question', from).filter((question) => !question.closest('[hidden]'));
+
+    function showProblem(question: HTMLElement): boolean {
+      const text = problem(question);
+      const error = question.querySelector<HTMLElement>('.error')!;
+      error.textContent = text;
+      error.hidden = !text;
+      question.classList.toggle('invalid', !!text);
+      controls(question).forEach((control) => (text ? control.setAttribute('aria-invalid', 'true') : control.removeAttribute('aria-invalid')));
+      return !!text;
+    }
+
+    /* ---------- Claims ---------- */
+
+    const claims = form.querySelector<HTMLElement>('.claims');
+    const list = claims?.querySelector<HTMLElement>('.claims-list');
+    const template = claims?.querySelector('template');
+    let claimNumber = 0;
+
+    function numberClaims() {
+      const cards = all<HTMLElement>('.claim', list!);
+      cards.forEach((card, i) => {
+        card.querySelector('h3')!.textContent = `Claim ${i + 1}`;
+        card.setAttribute('aria-label', `Claim ${i + 1}`);
+        const remove = card.querySelector<HTMLElement>('.remove')!;
+        remove.hidden = cards.length === 1;
+        remove.setAttribute('aria-label', `Remove claim ${i + 1}`);
+      });
+    }
+    function addClaim(): HTMLElement {
+      // Every claim needs its own field names.
+      claimNumber += 1;
+      const holder = document.createElement('div');
+      holder.innerHTML = template!.innerHTML.replaceAll('__n__', `-${claimNumber}`);
+      const card = holder.firstElementChild as HTMLElement;
+      list!.append(card);
+      numberClaims();
+      return card;
+    }
+    if (claims && list && template) {
+      claims.addEventListener('click', (event) => {
+        const target = event.target as HTMLElement;
+        if (target.closest('.add')) {
+          addClaim().querySelector('h3')!.focus();
+        } else if (target.closest('.remove')) {
+          target.closest('.claim')!.remove();
+          numberClaims();
+          claims.querySelector<HTMLElement>('.add')!.focus();
+        } else return;
+        update();
+      });
+    }
+
+    /* ---------- Keeping the page in step with the answers ---------- */
+
+    function fillPanel(name: string, text: string) {
+      const target = root.querySelector<HTMLElement>(`[data-answer="${name}"]`)!;
+      target.textContent = text || target.dataset.empty || '';
+      target.classList.toggle('empty', !text);
+    }
+
+    function update() {
+      // In page order, so that a hidden question also hides the ones that depend on it.
+      for (const item of all<HTMLElement>('[data-show]', form)) {
+        const show = applies(item.dataset.show!);
+        item.hidden = !show;
+        if (show && item === claims && !list!.children.length) addClaim();
+        controls(item).forEach((control) => (control.disabled = !show));
+      }
+
+      for (const upload of all<HTMLElement>('.upload', form)) {
+        const file = upload.querySelector('input')!.files?.[0];
+        const text = upload.querySelector<HTMLElement>('.file')!;
+        text.textContent = file ? file.name : text.dataset.empty!;
+        upload.classList.toggle('filled', !!file);
+      }
+
+      fillPanel('term', answers('term')[0] ?? '');
+      fillPanel('reg', answers('reg')[0] ?? '');
+      const start = answers('startDate')[0];
+      fillPanel('startDate', start ? new Date(`${start}T12:00`).toLocaleDateString('en-IE', { day: 'numeric', month: 'short', year: 'numeric' }) : '');
+
+      parts.forEach((part, i) => {
+        const complete = showing(part).every((question) => !problem(question));
+        navLinks[i].classList.toggle('complete', complete);
+        navLinks[i].querySelector('.sr-only')!.textContent = complete ? '(complete)' : '';
+      });
+    }
+
+    let current = -1;
+    function follow() {
+      const line = window.innerHeight * 0.45;
+      let now = 0;
+      parts.forEach((part, i) => {
+        if (part.getBoundingClientRect().top < line) now = i;
+      });
+      if (now === current) return;
+      current = now;
+      all('.count').forEach((count) => (count.textContent = `${now + 1} / ${parts.length}`));
+      root.querySelector('.bar-title')!.textContent = parts[now].dataset.title!;
+      root.querySelector<HTMLElement>('.bar')!.style.setProperty('--progress', String((now + 1) / parts.length));
+      navLinks.forEach((link, i) => {
+        link.classList.toggle('current', i === now);
+        if (i === now) link.setAttribute('aria-current', 'step');
+        else link.removeAttribute('aria-current');
+      });
+    }
+
+    // Leaving a field by clicking something else must not move that thing away mid-click,
+    // so messages wait until the click is over.
+    let pressing = false;
+    let waiting: (() => void)[] = [];
+    const release = () =>
+      setTimeout(() => {
+        pressing = false;
+        waiting.forEach((task) => task());
+        waiting = [];
+      });
+    window.addEventListener('pointerdown', () => (pressing = true), true);
+    window.addEventListener('pointerup', release, true);
+    window.addEventListener('pointercancel', release, true);
+
+    function recheck(question: HTMLElement) {
+      // Don't complain about a date that is half typed.
+      const typingDate = question.dataset.type === 'date' && !question.classList.contains('invalid') && controls(question).some((part) => !part.value);
+      if (!typingDate) showProblem(question);
+      if (question.dataset.question === 'email' && answers('emailAgain').length) {
+        showProblem(form.querySelector<HTMLElement>('[data-question="emailAgain"]')!);
+      }
+      if (status.textContent) countProblems();
+    }
+    form.addEventListener('input', (event) => {
+      update();
+      // Clear a message as soon as the answer is right.
+      const question = (event.target as HTMLElement).closest<HTMLElement>('.question');
+      if (question?.classList.contains('invalid') && !problem(question)) recheck(question);
+    });
+    form.addEventListener('change', (event) => {
+      update();
+      const question = (event.target as HTMLElement).closest<HTMLElement>('.question');
+      if (!question) return;
+      if (pressing) waiting.push(() => recheck(question));
+      else recheck(question);
+    });
+    window.addEventListener('scroll', follow, { passive: true });
+    window.addEventListener('resize', follow);
+
+    /* ---------- Sending ---------- */
+
+    function countProblems(): number {
+      const count = showing(form).filter((question) => problem(question)).length;
+      status.textContent = count ? `${count} ${count === 1 ? 'question still needs' : 'questions still need'} your attention.` : '';
+      return count;
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      update();
+      const wrong = showing(form).filter(showProblem);
+      if (countProblems()) {
+        const field = controls(wrong[0]).find((control) => control.getAttribute('aria-invalid')) as HTMLElement;
+        field.focus({ preventScroll: true });
+        wrong[0].scrollIntoView({ block: 'center' });
+        return;
+      }
+      // Send here, once there is somewhere safe to send the answers to.
+      done.querySelector('.done-email')!.textContent = answers('email')[0];
+      form.hidden = true;
+      done.hidden = false;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      done.querySelector<HTMLElement>('h1')!.focus({ preventScroll: true });
+    });
+    const reopen = () => {
+      form.hidden = false;
+      done.hidden = true;
+    };
+    done.querySelector('.back')!.addEventListener('click', () => {
+      reopen();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      form.querySelector<HTMLElement>('input')!.focus({ preventScroll: true });
+      follow();
+    });
+    navLinks.forEach((link) => link.addEventListener('click', reopen));
+
+    /* ---------- Start ---------- */
+
+    form.querySelector<HTMLInputElement>('[data-type="start"] input')!.min = iso(today());
+    // The quote starter on the homepage passes on its Policy Term.
+    if (new URLSearchParams(location.search).get('term') === '30-day') {
+      form.querySelector<HTMLInputElement>('[name="term"][value="30 day cover"]')!.checked = true;
+    }
+    update();
+    follow();
+    form.querySelector<HTMLButtonElement>('.send button')!.disabled = false;
+    window.addEventListener('pageshow', update); // answers the browser put back
+  }
+</script>

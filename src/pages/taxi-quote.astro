@@ -1,0 +1,16 @@
+---
+// The taxi quote form page. The questions are in src/data/taxi-quote.ts.
+import Base from '../layouts/Base.astro';
+import Header from '../sections/Header.astro';
+import QuoteForm from '../sections/QuoteForm.astro';
+import Footer from '../sections/Footer.astro';
+import { claimQuestions, taxiQuote } from '../data/taxi-quote';
+---
+
+<Base title="Get a taxi insurance quote | RideSure" description="Send us your details for a taxi insurance quote. Our team will prepare your quote and email it to you.">
+  <Header />
+  <main>
+    <QuoteForm title="Get your taxi quote" name="Your taxi quote" sections={taxiQuote} claimQuestions={claimQuestions} />
+  </main>
+  <Footer />
+</Base>
