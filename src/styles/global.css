@@ -48,8 +48,9 @@ a:hover, button:hover { filter: brightness(1.1); }
   text-wrap: balance;
 }
 .lead { color: var(--muted); font-size: clamp(17px, 1.6vw, 20px); line-height: 1.55; text-wrap: pretty; }
-/* The logo: weight and spacing match the Ridesure logo artwork. */
-.wordmark { font-weight: 600; letter-spacing: -0.05em; line-height: 44px; text-decoration: none; }
+/* The logo. Small sizes need looser letter spacing than the large footer one to look the same. */
+.wordmark { font-weight: 500; letter-spacing: -0.045em; line-height: 44px; text-decoration: none; }
+.wordmark.logo { letter-spacing: -0.02em; }
 /* Read out by screen readers, but not shown. */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
