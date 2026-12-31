@@ -24,7 +24,7 @@ export const links = {
   taxiQuote: `${home}#quote`,
   delivery: `${home}#quote`,
   deliveryQuote: `${home}#quote`,
-  claims: `${home}#faq`,
+  claims: `${home}taxi-insurance/#faq`, // has the claims questions until the Claims page exists
   about: `${home}#support`,
   contact: `${home}#footer`,
   account: `${home}#top`,
