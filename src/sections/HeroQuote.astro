@@ -49,7 +49,8 @@ const questions = [
       questions.map((question) => (
         <fieldset>
           <legend>{question.label}</legend>
-          <div class="choices">
+          <div class="choices" style={`--count: ${question.choices.length}`}>
+            <span class="thumb" aria-hidden="true" />
             {question.choices.map((choice, i) => (
               <label>
                 <input class="sr-only" type="radio" name={question.name} value={choice.value} checked={i === 0} />
@@ -96,26 +97,43 @@ const questions = [
   .box-title { font-size: clamp(28px, 2.4vw, 34px); font-weight: 600; line-height: 1.1; letter-spacing: -0.035em; }
   fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   legend { margin-bottom: 12px; padding: 0; font-weight: 600; }
-  /* Equal widths that fill the box, however many choices there are. */
-  .choices { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+  /* One pill-shaped control per question. The green pill slides to the chosen answer.
+     The options have equal widths, so it moves by its own width, however many there are. */
+  .choices {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+    padding: 5px;
+    border-radius: 999px;
+    background: var(--sage);
+  }
+  .thumb {
+    position: absolute;
+    inset-block: 5px;
+    left: 5px;
+    width: calc((100% - 10px) / var(--count));
+    border-radius: 999px;
+    background: var(--green);
+    transition: translate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .choices:has(label:nth-of-type(2) input:checked) .thumb { translate: 100%; }
+  .choices:has(label:nth-of-type(3) input:checked) .thumb { translate: 200%; }
   label { position: relative; cursor: pointer; }
   label span {
     display: flex;
     align-items: center;
     justify-content: center;
     height: 100%;
-    min-height: 52px;
-    padding: 6px 10px;
-    border: 2px solid #a9c7b5;
+    min-height: 48px;
+    padding: 6px 8px;
     border-radius: 999px;
-    background: var(--white);
     font-weight: 500;
     line-height: 1.2;
     text-align: center;
-    transition: background 0.15s, border-color 0.15s, color 0.15s;
+    transition: color 0.25s;
   }
-  label:hover span { border-color: var(--green); }
-  input:checked + span { border-color: var(--green); background: var(--green); color: var(--white); }
+  label:hover input:not(:checked) + span { color: var(--green); }
+  input:checked + span { color: var(--white); }
   input:focus-visible + span { outline: 3px solid var(--dark-green); outline-offset: 2px; }
   .submit {
     display: flex;
