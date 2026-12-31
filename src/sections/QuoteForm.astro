@@ -87,10 +87,10 @@ const { title, intro, name, sections, claimQuestions } = Astro.props;
   </div>
 
   <aside class="panel" aria-label={name}>
-    <div class="panel-head"><span>{name}</span><span class="count" aria-hidden="true">1 / {sections.length}</span></div>
-    <p class="plan" data-answer="term">Annual cover</p>
+    <div class="panel-head"><span>Completed steps</span><span class="completed">0 / {sections.length}</span></div>
+    <h2 class="summary">Summary</h2>
     <dl>
-      <div><dt>Cover starts</dt><dd data-answer="startDate" data-empty="Not chosen">Not chosen</dd></div>
+      <div><dt><span class="term">Annual cover</span> starts</dt><dd data-answer="startDate" data-empty="Not chosen">Not chosen</dd></div>
       <div><dt>Vehicle</dt><dd data-answer="reg" data-empty="Not added">Not added</dd></div>
     </dl>
     <nav aria-label="Form sections">
@@ -176,8 +176,8 @@ const { title, intro, name, sections, claimQuestions } = Astro.props;
   }
   :global(body:has(.header.tucked)) .panel { top: 24px; }
   .panel-head { display: flex; justify-content: space-between; gap: 16px; font-weight: 500; }
-  .count { font-variant-numeric: tabular-nums; }
-  .plan { margin-top: 18px; color: var(--lime); font-size: clamp(38px, 4vw, 64px); font-weight: 500; line-height: 1; letter-spacing: -0.05em; }
+  .count, .completed { font-variant-numeric: tabular-nums; }
+  .summary { margin: 18px 0 0; color: var(--lime); font-size: clamp(38px, 4vw, 64px); font-weight: 500; line-height: 1; letter-spacing: -0.05em; }
   dl { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 22px 0; }
   dt { opacity: 0.84; font-size: 15px; }
   dd { margin: 2px 0 0; font-size: clamp(20px, 1.9vw, 28px); font-weight: 500; line-height: 1.2; letter-spacing: -0.035em; overflow-wrap: anywhere; }
@@ -392,7 +392,7 @@ const { title, intro, name, sections, claimQuestions } = Astro.props;
         upload.classList.toggle('filled', !!file);
       }
 
-      fillPanel('term', answers('term')[0] ?? '');
+      root.querySelector('.term')!.textContent = answers('term')[0];
       fillPanel('reg', answers('reg')[0] ?? '');
       const start = answers('startDate')[0];
       fillPanel('startDate', start ? new Date(`${start}T12:00`).toLocaleDateString('en-IE', { day: 'numeric', month: 'short', year: 'numeric' }) : '');
@@ -402,6 +402,7 @@ const { title, intro, name, sections, claimQuestions } = Astro.props;
         navLinks[i].classList.toggle('complete', complete);
         navLinks[i].querySelector('.sr-only')!.textContent = complete ? '(complete)' : '';
       });
+      root.querySelector('.completed')!.textContent = `${all('.panel .complete').length} / ${parts.length}`;
     }
 
     let current = -1;
@@ -413,7 +414,7 @@ const { title, intro, name, sections, claimQuestions } = Astro.props;
       });
       if (now === current) return;
       current = now;
-      all('.count').forEach((count) => (count.textContent = `${now + 1} / ${parts.length}`));
+      root.querySelector('.count')!.textContent = `${now + 1} / ${parts.length}`;
       root.querySelector('.bar-title')!.textContent = parts[now].dataset.title!;
       root.querySelector<HTMLElement>('.bar')!.style.setProperty('--progress', String((now + 1) / parts.length));
       navLinks.forEach((link, i) => {
