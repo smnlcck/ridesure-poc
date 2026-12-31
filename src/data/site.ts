@@ -44,7 +44,6 @@ export const mainNav = [
   { label: 'Delivery driver insurance', href: links.delivery },
   { label: 'Claims', href: links.claims },
   { label: 'About us', href: links.about },
-  { label: 'Glossary of terms', href: links.glossary },
   { label: 'Contact', href: links.contact },
   { label: 'My account', href: links.account },
 ];
