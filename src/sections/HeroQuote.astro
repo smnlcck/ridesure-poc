@@ -1,7 +1,6 @@
 ---
-// Alternative hero: headline on the left, quote starter on the right.
-// To use it as the main hero, move <HeroQuote /> to the top of src/pages/index.astro,
-// remove <Hero /> and set heading="h1".
+// The second half of the hero, below the slideshow: headline on the left, quote starter on the right.
+// To use it without the slideshow, remove <Hero /> from src/pages/index.astro and set heading="h1" here.
 import ShimmerText from '../components/ShimmerText.astro';
 import { links } from '../data/site';
 
@@ -72,7 +71,7 @@ const questions = [
     grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
     gap: 40px clamp(40px, 5vw, 72px);
     align-items: center;
-    padding-block: clamp(48px, 7vw, 100px) clamp(64px, 8vw, 80px);
+    padding-block: clamp(24px, 3.4vw, 48px) clamp(64px, 8vw, 80px);
     color: var(--dark-green);
   }
   .copy { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
@@ -86,7 +85,7 @@ const questions = [
   .copy .lead { max-width: 30em; }
 
   .box {
-    scroll-margin-top: clamp(24px, 7vw, 100px);
+    scroll-margin-top: clamp(24px, 3.4vw, 48px);
     display: flex;
     flex-direction: column;
     gap: 26px;
