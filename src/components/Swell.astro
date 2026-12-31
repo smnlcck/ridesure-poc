@@ -1,0 +1,91 @@
+---
+// A curved transition between two sections. As the page scrolls, the next section's
+// colour swells up in the middle, widens into a dome, then settles flat.
+// Put it between two sections of different colours:
+//   <Swell />                     white, rises over the end of the section above
+//   <Swell tone="green" spaced /> green, with its own space, so nothing above is covered
+interface Props {
+  tone?: 'white' | 'green' | 'pale';
+  spaced?: boolean;
+}
+const { tone = 'white', spaced = false } = Astro.props;
+---
+
+<div class:list={['swell', { spaced }]} data-tone={tone} aria-hidden="true"><div class="shape"></div></div>
+
+<style>
+  /* Without motion or JavaScript there is no curve: the sections simply meet. */
+  .swell { display: none; }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    /* Shorter on low screens, so the curve never reaches the testimonial card (450px tall, centred). */
+    .swell { --rise: clamp(0px, 50svh - 245px, 24svh); position: relative; z-index: 2; display: block; pointer-events: none; }
+    .swell.spaced { --rise: clamp(110px, 20svh, 200px); height: var(--rise); margin-top: -56px; }
+    .shape {
+      position: absolute;
+      inset: auto 0 -1px;
+      height: calc(var(--rise) + 1px);
+      background: var(--white);
+      clip-path: inset(100% 0 0);
+    }
+    [data-tone='green'] .shape { background: var(--green); }
+    [data-tone='pale'] .shape { background: var(--pale); }
+    /* The curve replaces the footer's rounded corners. */
+    .swell + :global(footer) { border-radius: 0; }
+
+    @media (max-width: 759px) {
+      .swell { --rise: 16svh; }
+      .swell.spaced { --rise: 110px; margin-top: -32px; }
+    }
+  }
+</style>
+
+<script>
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  const REST = 0.3; // where the next section's top edge is when the curve has gone flat: 0.3 = 30% down the screen
+  const WIDTH = 0.2; // how wide the first swell is
+  const POINTS = 60;
+
+  const clamp = (n: number) => Math.min(1, Math.max(0, n));
+  const ease = (n: number) => n * n * (3 - 2 * n);
+
+  document.querySelectorAll<HTMLElement>('.swell').forEach((swell) => {
+    const shape = swell.querySelector<HTMLElement>('.shape')!;
+    let request = 0;
+
+    function draw() {
+      request = 0;
+      const screen = window.innerHeight;
+      const edge = swell.getBoundingClientRect().bottom;
+      // Near the end of the page the edge may never get that high, so finish where scrolling stops.
+      const left = document.documentElement.scrollHeight - screen - window.scrollY;
+      const rest = Math.max(REST * screen, edge - left);
+      const progress = clamp((screen - edge) / Math.max(1, screen - rest));
+
+      const middle = 1 - (1 - progress) ** 2.4;
+      const sides = ease(clamp((progress - 0.35) / 0.65));
+      const points = ['100% 100%', '0% 100%'];
+      for (let i = 0; i <= POINTS; i++) {
+        const x = i / POINTS;
+        const bell = (1 + ((x - 0.5) / WIDTH) ** 2) ** -1.5;
+        const height = sides + (middle - sides) * bell;
+        points.push(`${(x * 100).toFixed(2)}% ${((1 - height) * 100).toFixed(2)}%`);
+      }
+      shape.style.clipPath = `polygon(${points.join()})`;
+    }
+    function update() {
+      if (motion.matches && !request) request = requestAnimationFrame(draw);
+    }
+
+    // Only follow the scroll while the curve is close to the screen.
+    new IntersectionObserver(
+      ([entry]) => {
+        const change = entry.isIntersecting ? window.addEventListener : window.removeEventListener;
+        change('scroll', update, { passive: true } as AddEventListenerOptions);
+        change('resize', update);
+        update();
+      },
+      { rootMargin: '50% 0px' },
+    ).observe(swell);
+  });
+</script>
