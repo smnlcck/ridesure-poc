@@ -1,5 +1,6 @@
 // The questions in the taxi quote form, in order. They come from RideSure's current form:
 // https://nfpireland.schemeserve.com/getquote/questions.aspx?SchemeId=13043&NewClient=true
+// Simon removed the facilitator email, company or building name and work provider (January 2027).
 // To change the wording, options or order, edit this file. The look is in src/components/form.
 import { countries } from './countries';
 
@@ -58,7 +59,6 @@ const otherDriver = 'holderType=Company | isDriver=No';
 const address = (prefix: string, auto: boolean, showIf?: string): Question[] => {
   const fill = (name: string) => (auto ? name : 'off');
   return [
-    { name: `${prefix}Building`, label: 'Company or building name', type: 'text', optional: true, autocomplete: 'off', showIf },
     { name: `${prefix}Line1`, label: 'Address line 1', type: 'text', autocomplete: fill('address-line1'), showIf },
     { name: `${prefix}Line2`, label: 'Address line 2', type: 'text', optional: true, autocomplete: fill('address-line2'), showIf },
     { name: `${prefix}Town`, label: 'Town or city', type: 'text', optional: true, width: 'third', autocomplete: fill('address-level2'), showIf },
@@ -105,8 +105,7 @@ export const taxiQuote: Section[] = [
       { name: 'dob', label: 'Date of birth', type: 'date' },
       { name: 'email', label: 'Email address', type: 'email', width: 'half', placeholder: 'you@email.com', autocomplete: 'email' },
       { name: 'emailAgain', label: 'Confirm email address', type: 'email', width: 'half', placeholder: 'you@email.com', autocomplete: 'email', match: 'email' },
-      { name: 'phone', label: 'Phone number', type: 'tel', optional: true, width: 'half', autocomplete: 'tel' },
-      { name: 'facilitatorEmail', label: 'Facilitator email', type: 'email', optional: true, width: 'half', autocomplete: 'off' },
+      { name: 'phone', label: 'Phone number', type: 'tel', optional: true, autocomplete: 'tel' },
       { name: 'addressHeading', label: 'Address', type: 'heading' },
       { name: 'country', label: 'Country of residence', type: 'select', options: countries, value: ireland, autocomplete: 'country-name' },
       ...address('address', true),
@@ -130,7 +129,6 @@ export const taxiQuote: Section[] = [
       ...address('driverAddress', false, otherDriver),
       { name: 'medical', label: 'Do you have any medical conditions we should know about?', type: 'slider', options: yesNo },
       { name: 'medicalDetails', label: 'Tell us about your medical conditions', type: 'textarea', showIf: 'medical=Yes' },
-      { name: 'workProvider', label: 'Who is your work provider?', type: 'slider', options: ['Any work provider', 'None'] },
       { name: 'hazardous', label: 'Do you carry hazardous goods or enter hazardous locations?', type: 'slider', options: yesNo },
       { name: 'hazardousDetails', label: 'Tell us about the hazardous goods or locations', type: 'textarea', showIf: 'hazardous=Yes' },
       { name: 'licenceHeading', label: 'Licences', type: 'heading' },

@@ -37,9 +37,9 @@ const field = { id, name, 'aria-describedby': describedby, 'aria-required': q.op
       aria-describedby={grouped ? describedby : undefined}
     >
       {grouped ? (
-        <legend class="label">{q.label}{q.optional ? <small>Optional</small> : ' *'}</legend>
+        <legend class="label">{q.label}{q.optional && <small>Optional</small>}</legend>
       ) : (
-        <label class="label" for={id}>{q.label}{q.optional ? <small>Optional</small> : ' *'}</label>
+        <label class="label" for={id}>{q.label}{q.optional && <small>Optional</small>}</label>
       )}
       {q.hint && <p class="hint" id={hintId}>{q.hint}</p>}
 
