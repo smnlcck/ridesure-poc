@@ -1,6 +1,6 @@
 // The questions in the taxi quote form, in order. They come from RideSure's current form:
 // https://nfpireland.schemeserve.com/getquote/questions.aspx?SchemeId=13043&NewClient=true
-// Simon removed the facilitator email, company or building name and work provider (January 2027).
+// Simon removed the facilitator email, company or building name, work provider and start time (January 2027).
 // To change the wording, options or order, edit this file. The look is in src/components/form.
 import { countries } from './countries';
 
@@ -12,7 +12,7 @@ export interface Question {
   // heading and note only show text. claims repeats claimQuestions, once for each claim.
   type:
     | 'text' | 'email' | 'tel' | 'number' | 'money' | 'textarea' | 'select' | 'slider' | 'chips' | 'checks'
-    | 'date' | 'start' | 'time' | 'upload' | 'heading' | 'note' | 'claims';
+    | 'date' | 'start' | 'upload' | 'heading' | 'note' | 'claims';
   options?: string[];
   value?: string; // the answer to begin with
   hint?: string;
@@ -88,7 +88,6 @@ export const taxiQuote: Section[] = [
     questions: [
       { name: 'term', label: 'Policy term', type: 'slider', options: ['Annual cover', '30 day cover'], value: 'Annual cover' },
       { name: 'startDate', label: 'When do you need cover?', type: 'start', width: 'half' },
-      { name: 'startTime', label: 'Start time', type: 'time', width: 'half' },
     ],
   },
   {
@@ -134,7 +133,7 @@ export const taxiQuote: Section[] = [
       { name: 'licenceHeading', label: 'Licences', type: 'heading' },
       { name: 'licenceType', label: 'What type of driving licence do you have?', type: 'chips', options: ['Full IE', 'Full UK', 'Full EU', 'Provisional', 'International', 'Other'] },
       { name: 'licenceCountry', label: 'Where was it issued?', type: 'select', options: countries, value: ireland, width: 'half' },
-      { name: 'licenceNumber', label: 'Driving licence number', type: 'text', hint: 'Number 4d on your licence', width: 'half', autocomplete: 'off' },
+      { name: 'licenceNumber', label: 'Driving licence number', type: 'text', width: 'half', autocomplete: 'off' },
       { name: 'licenceIssued', label: 'When was your driving licence first issued?', type: 'date' },
       { name: 'badgeIssued', label: 'When was your taxi badge first issued?', type: 'date' },
       { name: 'licenceFront', label: 'Driving licence, front', type: 'upload', width: 'half' },
